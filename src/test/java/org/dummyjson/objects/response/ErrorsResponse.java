@@ -1,4 +1,4 @@
-package org.dummyjson.objects;
+package org.dummyjson.objects.response;
 
 import lombok.Getter;
 import lombok.Setter;

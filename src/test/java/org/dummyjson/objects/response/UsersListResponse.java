@@ -1,10 +1,9 @@
-package org.dummyjson.objects;
+package org.dummyjson.objects.response;
 
 
 import lombok.Getter;
 import lombok.Setter;
 
-import java.security.CryptoPrimitive;
 import java.util.List;
 
 @Getter
@@ -97,5 +96,6 @@ public class UsersListResponse {
 
 
         }
+
     }
 }
