@@ -6,6 +6,9 @@ import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotNull;
@@ -23,12 +26,17 @@ public class LoginTest {
 
     @Test
     public void deveRealizarLoginComSucesso() {
-        Response response = loginService.realizarLoginComCredenciaisValidas();
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("username", "emilys");
+        payload.put("password", "emilyspass");
+
+        Response response = loginService.realizarLoginComCredenciaisValidas(payload);
         response.then().statusCode(SC_OK);
         response.then().log().body();
 
         loginResponse = response.as(LoginResponse.class);
         assertNotNull(loginResponse.getAccessToken(), "O token não pode ser nulo");
+        assertEquals("emilys", loginResponse.getUsername());
 
     }
 

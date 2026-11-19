@@ -6,6 +6,10 @@ import com.sicredi.services.ProductsService;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.testng.Assert.assertEquals;
@@ -35,6 +39,8 @@ public class ProductsTest {
         Response response = productService.listarProdutosSemAutorizacao();
         response.then().statusCode(SC_OK);
         response.then().log().body();
+        assertNotNull(response.jsonPath().getList("products").toString(), "A lista de produtos não pode ser nula");
+        assertEquals(response.jsonPath().getList("products").size(), 30);
     }
 
     @Test
@@ -42,25 +48,30 @@ public class ProductsTest {
         Response response = productService.listarProdutosComAutorizacao();
         response.then().statusCode(SC_OK);
         response.then().log().body();
+        assertNotNull(response.jsonPath().getList("products").toString(), "A lista de produtos não pode ser nula");
+        assertEquals(response.jsonPath().getList("products").size(), 30);
+
     }
 
     @Test
     public void adicionarProduct() {
-        ProductsRequest payload = new ProductsRequest();
-        payload.setTitle("Perfume Oil");
-        payload.setDescription("Mega Discount, Impression of A...");
-        payload.setPrice(13);
-        payload.setDiscountPercentage(8.4);
-        payload.setRating(4.26);
-        payload.setStock(65);
-        payload.setBrand("Impression of Acqua Di Gio");
-        payload.setCategory("fragrances");
-        payload.setThumbnail("https://i.dummyjson.com/data/products/11/thumbnail.jpg");
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", "Perfume Oil");
+        payload.put("description", "Mega Discount, Impression of A...");
+        payload.put("price", 13);
+        payload.put("discountPercentage", 8.4);
+        payload.put("rating", 4.26);
+        payload.put("stock", 65);
+        payload.put("brand", "Impression of Acqua Di Gio");
+        payload.put("category", "fragrances");
+        payload.put("thumbnail", "https://i.dummyjson.com/data/products/11/thumbnail.jpg");
 
         Response response = productService.adicionarProduct(payload);
 
         response.then().statusCode(SC_CREATED);
         response.then().log().body();
+        assertNotNull(String.valueOf(response.jsonPath().getInt("id")), "O id não pode ser nulo");
+        assertEquals(response.jsonPath().getString("title"), "Perfume Oil");
     }
 
 }

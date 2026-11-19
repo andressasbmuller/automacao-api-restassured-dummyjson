@@ -15,28 +15,25 @@ public class LoginService {
 
     public static final String LOGIN_ENDPOINT = "/auth/login";
 
-    public Response realizarLoginComCredenciaisValidas() {
-        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
+    public Response realizarLoginComCredenciaisValidas(Map<String, Object> payload) {
         return given()
-                .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
+                .contentType(ContentType.JSON)
                 .body(payload)
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginComSenhaInvalida() {
-        LoginRequest payload = new LoginRequest("emilys", "teste");
+    public Response naoDeveRealizarLoginComSenhaInvalida(Map<String, Object> payload) {
         return given()
+                .baseUri("https://dummyjson.com")
                 .contentType(ContentType.JSON)
-                .baseUri(getProperty("baseUrl"))
                 .log().all()
                 .body(payload)
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
 
-    public Response naoDeveRealizarLoginComUsuarioInvalido() {
-        LoginRequest payload = new LoginRequest("teste", "emilyspass");
+    public Response naoDeveRealizarLoginComUsuarioInvalido(Map<String, Object> payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -45,8 +42,7 @@ public class LoginService {
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginComCredenciaisInvalidas() {
-        LoginRequest payload = new LoginRequest("teste", "teste");
+    public Response naoDeveRealizarLoginComCredenciaisInvalidas(Map<String, Object> payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -55,8 +51,7 @@ public class LoginService {
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginSemCredenciais() {
-        LoginRequest payload = new LoginRequest(" ", " ");
+    public Response naoDeveRealizarLoginSemCredenciais(Map<String, Object> payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -66,7 +61,11 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
     public String gerarToken() {
-        return realizarLoginComCredenciaisValidas()
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("username", "emilys");
+        payload.put("password", "emilyspass");
+
+        return realizarLoginComCredenciaisValidas(payload)
                 .then()
                 .statusCode(200)
                 .extract()

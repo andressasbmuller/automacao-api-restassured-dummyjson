@@ -8,6 +8,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.testng.Assert.assertNotNull;
 import static org.testng.AssertJUnit.assertEquals;
 
 public class StatusTest {
@@ -25,9 +26,8 @@ public class StatusTest {
 
         response.then().statusCode(SC_OK);
         response.then().log().body();
-
-        StatusResponse statusResponse =
-                response.as(StatusResponse.class);
+        assertNotNull(response.jsonPath().getString("status"), "O status não pode ser nulo");
+        assertEquals(response.jsonPath().getString("status"), "ok");
 
 
     }

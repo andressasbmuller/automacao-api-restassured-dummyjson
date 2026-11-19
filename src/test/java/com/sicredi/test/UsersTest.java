@@ -7,6 +7,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertNotNull;
 
 public class UsersTest {
 
@@ -24,7 +26,8 @@ public class UsersTest {
         response.then().statusCode(SC_OK);
         response.then().log().body();
 
-        UsersListResponse responseBody = response.as(UsersListResponse.class);
+        assertNotNull(response.jsonPath().getList("users"), "A lista de users não pode ser nula");
+        assertEquals(response.jsonPath().getList("users").size(), 30);
 
     }
 

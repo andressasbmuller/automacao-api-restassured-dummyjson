@@ -4,6 +4,8 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import com.sicredi.objects.request.ProductsRequest;
 
+import java.util.Map;
+
 import static io.restassured.RestAssured.given;
 
 
@@ -13,7 +15,7 @@ public class ProductsService {
     private static final String AUTH_PRODUCT_ENDPOINT = "/auth/products";
     private final LoginService loginService = new LoginService();
 
-    public Response adicionarProduct(ProductsRequest payload) {
+    public Response adicionarProduct(Map<String, Object> payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
