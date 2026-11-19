@@ -1,0 +1,16 @@
+JWT:
+  DEFAULT:
+    CREDENCIAIS_VALIDAS:
+      username: "emilys"
+      password: "emilyspass"
+    CREDENCIAIS_INVALIDAS:
+      username: "usuario-test"
+      password:  "senha-test"
+    CREDENCIAIS_VAZIAS:
+      username: ""
+      password:  ""
+    USUARIO_INVALIDO:
+      username: "usuario-invalido"
+      password:  "emilyspass"
+    SENHA_INVALIDA:
+      username: "emilys"

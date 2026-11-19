@@ -1,0 +1,34 @@
+package com.sicredi.test;
+
+import com.sicredi.objects.response.StatusResponse;
+import com.sicredi.services.StatusService;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import static org.apache.http.HttpStatus.SC_OK;
+import static org.testng.AssertJUnit.assertEquals;
+
+public class StatusTest {
+
+    private StatusService statusService;
+
+    @BeforeMethod
+    public void setup() {
+        statusService = new StatusService();
+    }
+
+    @Test(description = "Buscar status da aplicação")
+    public void buscarStatus() {
+        Response response = statusService.buscarStatus();
+
+        response.then().statusCode(SC_OK);
+        response.then().log().body();
+
+        StatusResponse statusResponse =
+                response.as(StatusResponse.class);
+
+
+    }
+}

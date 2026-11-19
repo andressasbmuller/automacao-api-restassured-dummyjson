@@ -1,12 +1,14 @@
-package org.dummyjson.objects.response;
+package com.sicredi.objects.response;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class ProductListResponse {
 
     private List<String> products;
@@ -60,13 +62,12 @@ public class ProductListResponse {
 
         @Getter
         @Setter
-        public static class Meta{
+        public static class Meta {
             private String createdAt;
             private String updatedAt;
             private String barcode;
             private String qrCode;
 
         }
-
     }
 }

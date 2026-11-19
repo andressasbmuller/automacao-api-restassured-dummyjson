@@ -1,7 +1,8 @@
-package org.dummyjson.services;
+package com.sicredi.services;
 
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
+import static java.lang.System.getProperty;
 
 
 public class UsersService {

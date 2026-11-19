@@ -1,10 +1,12 @@
-package org.dummyjson.objects.response;
+package com.sicredi.objects.response;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class ErrorsResponse {
 
     private String message;

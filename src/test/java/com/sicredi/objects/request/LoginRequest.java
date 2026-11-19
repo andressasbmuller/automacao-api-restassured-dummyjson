@@ -1,5 +1,6 @@
-package org.dummyjson.objects.request;
+package com.sicredi.objects.request;
 
+import io.restassured.response.Response;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,4 +15,5 @@ public class LoginRequest {
         this.username = username;
         this.password = password;
     }
+
 }

@@ -1,11 +1,13 @@
-package org.dummyjson.objects.response;
+package com.sicredi.objects.response;
 
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class LoginResponse {
 
     private int id;
@@ -15,10 +17,10 @@ public class LoginResponse {
     private String lastName;
     private String gender;
     private String image;
-    private String token;
+    private String accessToken;
     private String refreshToken;
 
-    public LoginResponse(int id, String username, String email, String firstName, String lastName, String gender, String image, String token, String refreshToken) {
+    public LoginResponse(int id, String username, String email, String firstName, String lastName, String gender, String image, String accessToken, String refreshToken) {
         this.id = id;
         this.username = username;
         this.email = email;
@@ -26,7 +28,8 @@ public class LoginResponse {
         this.lastName = lastName;
         this.gender = gender;
         this.image = image;
-        this.token = token;
+        this.accessToken = accessToken;
         this.refreshToken = refreshToken;
     }
+
 }
