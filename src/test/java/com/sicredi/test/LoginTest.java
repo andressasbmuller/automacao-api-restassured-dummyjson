@@ -1,5 +1,6 @@
 package com.sicredi.test;
 
+
 import com.sicredi.objects.request.LoginRequest;
 import com.sicredi.objects.response.LoginResponse;
 import com.sicredi.services.LoginService;
@@ -24,11 +25,10 @@ public class LoginTest {
 
     @Test
     public void deveRealizarLoginComSucesso() {
-        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
 
+        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
         Response response = loginService.realizarLoginComCredenciaisValidas(payload);
-        response.then().statusCode(SC_OK);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_OK);
 
         loginResponse = response.as(LoginResponse.class);
         assertNotNull(loginResponse.getAccessToken(), "O token não pode ser nulo");

@@ -1,13 +1,11 @@
 package com.sicredi.test;
 
+import com.sicredi.objects.request.LoginRequest;
 import com.sicredi.objects.response.ErrorsResponse;
 import com.sicredi.services.LoginService;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
@@ -24,10 +22,7 @@ public class NegativeLoginTest {
 
     @Test
     public void naoDeveRealizarLoginComSenhaInvalida() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", "emilys");
-        payload.put("password", "teste");
-
+        LoginRequest payload = new LoginRequest("emilys", "teste");
         Response response = loginService.naoDeveRealizarLoginComSenhaInvalida(payload);
         response.then().statusCode(SC_BAD_REQUEST);
         response.then().log().body();
@@ -40,9 +35,7 @@ public class NegativeLoginTest {
 
     @Test
     public void naoDeveRealizarLoginComUsuarioInvalido() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", "teste");
-        payload.put("password", "emilyspass");
+        LoginRequest payload = new LoginRequest("teste", "emilyspass");
 
         Response response = loginService.naoDeveRealizarLoginComUsuarioInvalido(payload);
         response.then().statusCode(SC_BAD_REQUEST);
@@ -56,9 +49,7 @@ public class NegativeLoginTest {
 
     @Test
     public void naoDeveRealizarLoginComCredenciaisInvalidas() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", "teste");
-        payload.put("password", "teste");
+        LoginRequest payload = new LoginRequest("teste", "teste");
 
         Response response = loginService.naoDeveRealizarLoginComCredenciaisInvalidas(payload);
         response.then().statusCode(SC_BAD_REQUEST);
@@ -72,9 +63,7 @@ public class NegativeLoginTest {
 
     @Test
     public void naoDeveRealizarLoginSemCredenciais() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", " ");
-        payload.put("password", " ");
+        LoginRequest payload = new LoginRequest(" ", " ");
 
         Response response = loginService.naoDeveRealizarLoginSemCredenciais(payload);
         response.then().statusCode(SC_BAD_REQUEST);

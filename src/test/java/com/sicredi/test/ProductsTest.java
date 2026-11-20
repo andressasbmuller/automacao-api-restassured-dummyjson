@@ -24,7 +24,7 @@ public class ProductsTest {
     @Test
     public void buscarProductPorId() {
         Response response = productService.buscarProductPorId(1);
-        response.then().statusCode(SC_OK);
+        response.then().log().body().statusCode(SC_OK);
         ProductsResponse product = response.as(ProductsResponse.class);
 
         assertEquals(product.getId(), 1);
@@ -34,8 +34,7 @@ public class ProductsTest {
     @Test
     public void listarProdutosSemAutorizacao() {
         Response response = productService.listarProdutosSemAutorizacao();
-        response.then().statusCode(SC_OK);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_OK);
 
         ProductsListResponse productList = response.as(ProductsListResponse.class);
         assertNotNull(productList.getProducts().toString(), "A lista de produtos não pode ser nula");
@@ -45,8 +44,7 @@ public class ProductsTest {
     @Test
     public void listarProdutosComAutorizacao() {
         Response response = productService.listarProdutosComAutorizacao();
-        response.then().statusCode(SC_OK);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_OK);
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertNotNull(productsList.getProducts().toString(), "A lista de produtos não pode ser nula");
         assertEquals(productsList.getProducts().size(), 30);
@@ -59,8 +57,7 @@ public class ProductsTest {
 
         Response response = productService.adicionarProduct(payload);
 
-        response.then().statusCode(SC_CREATED);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_CREATED);
         ProductsResponse product = response.as(ProductsResponse.class);
         assertNotNull(product.getId().toString(), "O ID do produto não pode ser nulo");
         assertEquals(product.getTitle(), "Perfume Oil", "O título do produto está incorreto");

@@ -44,7 +44,7 @@ public class ProductsService {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
-                .header("Authorization", "Bearer " + loginService.gerarToken())
+                .header("Authorization", "Bearer " + LoginService.gerarToken())
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }
