@@ -9,9 +9,12 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ProductListResponse {
+public class ProductsListResponse {
 
-    private List<String> products;
+    private List<Products> Products;
+    private Integer total;
+    private Integer skip;
+    private Integer limit;
 
     @Getter
     @Setter
@@ -31,7 +34,7 @@ public class ProductListResponse {
         private String warrantyInformation;
         private String shippingInformation;
         private String availabilityStatus;
-        private List<Dimensions> dimensions;
+        private Dimensions dimensions;
         private List<Review> reviews;
         private String returnPolicy;
         private Integer minimumOrderQuantity;

@@ -1,7 +1,6 @@
 package com.sicredi.test;
 
 import com.sicredi.objects.response.ErrorsResponse;
-import com.sicredi.objects.response.LoginResponse;
 import com.sicredi.services.LoginService;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
@@ -10,8 +9,7 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotNull;
 

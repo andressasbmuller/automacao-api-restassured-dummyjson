@@ -5,17 +5,15 @@ import com.sicredi.objects.response.LoginResponse;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
-import static java.lang.System.getProperty;
 
 public class LoginService {
 
     public static final String LOGIN_ENDPOINT = "/auth/login";
 
-    public Response realizarLoginComCredenciaisValidas(Map<String, Object> payload) {
+    public Response realizarLoginComCredenciaisValidas(LoginRequest payload) {
         return given()
                 .baseUri("https://dummyjson.com")
                 .contentType(ContentType.JSON)
@@ -61,9 +59,7 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
     public String gerarToken() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", "emilys");
-        payload.put("password", "emilyspass");
+        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
 
         return realizarLoginComCredenciaisValidas(payload)
                 .then()

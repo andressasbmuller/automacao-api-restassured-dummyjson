@@ -19,6 +19,18 @@ public class ProductsRequest {
     private String category;
     private String thumbnail;
 
+    public ProductsRequest(String title, String description, Integer price, Double discountPercentage, Double rating, Integer stock, String brand, String category, String thumbnail) {
+        this.title = title;
+        this.description = description;
+        this.price = price;
+        this.discountPercentage = discountPercentage;
+        this.rating = rating;
+        this.stock = stock;
+        this.brand = brand;
+        this.category = category;
+        this.thumbnail = thumbnail;
+    }
+
 }
 
 

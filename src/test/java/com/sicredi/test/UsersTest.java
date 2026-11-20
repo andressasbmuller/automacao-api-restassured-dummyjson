@@ -1,8 +1,8 @@
 package com.sicredi.test;
 
+import com.sicredi.objects.response.UsersListResponse;
 import com.sicredi.services.UsersService;
 import io.restassured.response.Response;
-import com.sicredi.objects.response.UsersListResponse;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -26,8 +26,9 @@ public class UsersTest {
         response.then().statusCode(SC_OK);
         response.then().log().body();
 
-        assertNotNull(response.jsonPath().getList("users"), "A lista de users não pode ser nula");
-        assertEquals(response.jsonPath().getList("users").size(), 30);
+        UsersListResponse usersListResponse = response.as(UsersListResponse.class);
+        assertNotNull(usersListResponse.getUsers(), "A lista de usuários não pode ser nula");
+        assertEquals(usersListResponse.getUsers().size(), 30, "A lista de usuários deve conter 30 usuários");
 
     }
 

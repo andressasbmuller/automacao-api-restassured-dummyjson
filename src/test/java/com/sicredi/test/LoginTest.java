@@ -1,13 +1,11 @@
 package com.sicredi.test;
 
+import com.sicredi.objects.request.LoginRequest;
 import com.sicredi.objects.response.LoginResponse;
 import com.sicredi.services.LoginService;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
@@ -26,9 +24,7 @@ public class LoginTest {
 
     @Test
     public void deveRealizarLoginComSucesso() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("username", "emilys");
-        payload.put("password", "emilyspass");
+        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
 
         Response response = loginService.realizarLoginComCredenciaisValidas(payload);
         response.then().statusCode(SC_OK);

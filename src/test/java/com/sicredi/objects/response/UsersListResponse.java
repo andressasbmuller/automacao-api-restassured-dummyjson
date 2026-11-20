@@ -110,39 +110,5 @@ public class UsersListResponse {
         }
 
     }
-    public static class UsersListResponseBuilder {
-        private List<Users> users;
-        private Integer total;
-        private Integer skip;
-        private Integer limit;
 
-        public UsersListResponseBuilder setUsers(List<Users> users) {
-            this.users = users;
-            return this;
-        }
-
-        public UsersListResponseBuilder setTotal(Integer total) {
-            this.total = total;
-            return this;
-        }
-
-        public UsersListResponseBuilder setSkip(Integer skip) {
-            this.skip = skip;
-            return this;
-        }
-
-        public UsersListResponseBuilder setLimit(Integer limit) {
-            this.limit = limit;
-            return this;
-        }
-
-        public UsersListResponse build() {
-            UsersListResponse response = new UsersListResponse();
-            response.setUsers(users);
-            response.setTotal(total);
-            response.setSkip(skip);
-            response.setLimit(limit);
-            return response;
-        }
-    }
 }
