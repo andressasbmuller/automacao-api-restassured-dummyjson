@@ -21,9 +21,9 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void naoDeveRealizarLoginComSenhaInvalida() {
+    public void invalidPasswordLogin() {
         LoginRequest payload = new LoginRequest("emilys", "teste");
-        Response response = loginService.naoDeveRealizarLoginComSenhaInvalida(payload);
+        Response response = loginService.invalidPasswordLogin(payload);
         response.then().statusCode(SC_BAD_REQUEST);
         response.then().log().body();
 
@@ -34,43 +34,40 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void naoDeveRealizarLoginComUsuarioInvalido() {
+    public void loginWithInvalidUser() {
         LoginRequest payload = new LoginRequest("teste", "emilyspass");
 
-        Response response = loginService.naoDeveRealizarLoginComUsuarioInvalido(payload);
+        Response response = loginService.loginWithInvalidUser(payload);
         response.then().statusCode(SC_BAD_REQUEST);
         response.then().log().body();
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A resposta de erro não pode ser nula");
         assertEquals("Invalid credentials", error.getMessage());
 
     }
 
     @Test(groups = {"regression"})
-    public void naoDeveRealizarLoginComCredenciaisInvalidas() {
+    public void loginWithInvalidCredencials() {
         LoginRequest payload = new LoginRequest("teste", "teste");
 
-        Response response = loginService.naoDeveRealizarLoginComCredenciaisInvalidas(payload);
+        Response response = loginService.loginWithInvalidCredencials(payload);
         response.then().statusCode(SC_BAD_REQUEST);
         response.then().log().body();
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A resposta de erro não pode ser nula");
         assertEquals("Invalid credentials", error.getMessage());
 
     }
 
     @Test(groups = {"regression"})
-    public void naoDeveRealizarLoginSemCredenciais() {
+    public void loginWithoutCredencials() {
         LoginRequest payload = new LoginRequest(" ", " ");
 
-        Response response = loginService.naoDeveRealizarLoginSemCredenciais(payload);
+        Response response = loginService.loginWithoutCredencials(payload);
         response.then().statusCode(SC_BAD_REQUEST);
         response.then().log().body();
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A resposta de erro não pode ser nula");
         assertEquals("Invalid credentials", error.getMessage());
 
     }

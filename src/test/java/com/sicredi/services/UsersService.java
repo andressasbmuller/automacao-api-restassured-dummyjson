@@ -9,7 +9,7 @@ public class UsersService {
 
     private static final String USERS_ENDPOINT = "/users";
 
-    public Response buscarUsers() {
+    public Response listUsers() {
         return given()
                 .baseUri("https://dummyjson.com")
                 .when()

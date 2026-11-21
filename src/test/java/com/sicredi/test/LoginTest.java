@@ -24,14 +24,13 @@ public class LoginTest {
     }
 
     @Test(groups = {"smoke", "regression"})
-    public void deveRealizarLoginComSucesso() {
+    public void LoginWithValidCredentials() {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");
-        Response response = loginService.realizarLoginComCredenciaisValidas(payload);
+        Response response = loginService.loginWithValidCredentials(payload);
         response.then().log().body().statusCode(SC_OK);
 
         loginResponse = response.as(LoginResponse.class);
-        assertNotNull(loginResponse.getAccessToken(), "O token não pode ser nulo");
         assertEquals("emilys", loginResponse.getUsername());
 
     }

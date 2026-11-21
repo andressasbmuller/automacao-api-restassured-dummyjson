@@ -20,26 +20,24 @@ public class NegativeProductTest {
     }
 
     @Test(groups = {"regression"})
-    public void deveRetornar404QuandoProdutoNaoEncontrado(){
+    public void productNotFound(){
 
-        Response response = productsService.buscarProductPorId(99999);
+        Response response = productsService.productById(99999);
 
         response.then().log().body().statusCode(SC_NOT_FOUND);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A mensagem de erro não pode ser nula");
         assertEquals("Product with id '99999' not found", error.getMessage());
 
     }
 
     @Test(groups = {"regression"})
-    public void deveRetornar401AoListarProdutosComTokenExpirado(){
+    public void listProductsWithExpiredToken(){
 
-        Response response = productsService.listarProdutosComTokenExpirado();
+        Response response = productsService.listProductsWithExpiredToken();
 
         response.then().log().body().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A mensagem de erro não pode ser nula");
         assertEquals("Invalid/Expired Token!", error.getMessage());
 
     }

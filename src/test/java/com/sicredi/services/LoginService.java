@@ -13,7 +13,7 @@ public class LoginService {
 
     public static final String LOGIN_ENDPOINT = "/auth/login";
 
-    public static Response realizarLoginComCredenciaisValidas(LoginRequest payload) {
+    public static Response loginWithValidCredentials(LoginRequest payload) {
         return given()
                 .baseUri("https://dummyjson.com")
                 .contentType(ContentType.JSON)
@@ -21,7 +21,7 @@ public class LoginService {
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginComSenhaInvalida(LoginRequest payload) {
+    public Response invalidPasswordLogin(LoginRequest payload) {
         return given()
                 .baseUri("https://dummyjson.com")
                 .contentType(ContentType.JSON)
@@ -31,7 +31,7 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
 
-    public Response naoDeveRealizarLoginComUsuarioInvalido(LoginRequest payload) {
+    public Response loginWithInvalidUser(LoginRequest payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -40,7 +40,7 @@ public class LoginService {
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginComCredenciaisInvalidas(LoginRequest payload) {
+    public Response loginWithInvalidCredencials(LoginRequest payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -49,7 +49,7 @@ public class LoginService {
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
-    public Response naoDeveRealizarLoginSemCredenciais(LoginRequest payload) {
+    public Response loginWithoutCredencials(LoginRequest payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -59,11 +59,11 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
 
-    public static String gerarToken() {
+    public static String token() {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");
 
-        return realizarLoginComCredenciaisValidas(payload)
+        return loginWithValidCredentials(payload)
                 .then()
                 .statusCode(200)
                 .extract()
@@ -71,15 +71,4 @@ public class LoginService {
                 .getAccessToken();
     }
 
-    public static String gerarTokenInvalido() {
-
-        LoginRequest payload = new LoginRequest("emilys", "senha_invalida");
-
-        return realizarLoginComCredenciaisValidas(payload)
-                .then()
-                .statusCode(403)
-                .extract()
-                .as(LoginResponse.class)
-                .getAccessToken();
-    }
 }

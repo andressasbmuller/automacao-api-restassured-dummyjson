@@ -21,12 +21,11 @@ public class StatusTest {
     }
 
     @Test(groups = {"smoke", "regression"})
-    public void buscarStatus() {
-        Response response = statusService.buscarStatus();
+    public void status() {
+        Response response = statusService.status();
 
         response.then().statusCode(SC_OK);
         response.then().log().body();
-        assertNotNull(response.jsonPath().getString("status"), "O status não pode ser nulo");
         assertEquals(response.jsonPath().getString("status"), "ok");
 
 

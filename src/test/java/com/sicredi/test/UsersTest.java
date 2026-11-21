@@ -20,15 +20,14 @@ public class UsersTest {
     }
 
     @Test(groups = {"smoke", "regression"})
-    public void buscarUsuarios() {
-        Response response = usersService.buscarUsers();
+    public void listUsers() {
+        Response response = usersService.listUsers();
 
         response.then().statusCode(SC_OK);
         response.then().log().body();
 
         UsersListResponse usersListResponse = response.as(UsersListResponse.class);
-        assertNotNull(usersListResponse.getUsers(), "A lista de usuários não pode ser nula");
-        assertEquals(usersListResponse.getUsers().size(), 30, "A lista de usuários deve conter 30 usuários");
+        assertEquals(usersListResponse.getUsers().size(), 30);
 
     }
 

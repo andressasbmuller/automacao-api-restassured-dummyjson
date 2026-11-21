@@ -13,7 +13,7 @@ public class ProductsService {
     private static final String AUTH_PRODUCT_ENDPOINT = "/auth/products";
     private final LoginService loginService = new LoginService();
 
-    public Response adicionarProduct(ProductsRequest payload) {
+    public Response addProduct(ProductsRequest payload) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -22,7 +22,7 @@ public class ProductsService {
                 .post(PRODUCT_ENDPOINT + "/add");
     }
 
-    public Response buscarProductPorId(int id) {
+    public Response productById(int id) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -31,7 +31,7 @@ public class ProductsService {
                 .get(PRODUCT_ENDPOINT + "/{id}");
     }
 
-    public Response listarProducts(){
+    public Response listProducts(){
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -39,30 +39,20 @@ public class ProductsService {
                 .get(PRODUCT_ENDPOINT);
     }
 
-    public Response listarProdutosSemAutorizacao() {
+    public Response listProductsWithAuthorization() {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
-                .header("Authorization", "Bearer" + loginService.gerarTokenInvalido())
+                .header("Authorization", "Bearer " + loginService.token())
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }
 
-
-    public Response listarProdutosComAutorizacao() {
+    public Response listProductsWithExpiredToken() {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
-                .header("Authorization", "Bearer " + loginService.gerarToken())
-                .when()
-                .get(AUTH_PRODUCT_ENDPOINT);
-    }
-
-    public Response listarProdutosComTokenExpirado() {
-        return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
-                .header("Authorization", "Bearer token_expirado")
+                .header("Authorization", "Bearer expired_token")
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }

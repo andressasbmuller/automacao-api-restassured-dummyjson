@@ -9,7 +9,7 @@ public class StatusService {
 
     private static final String STATUS_ENDPOINT = "/test";
 
-    public Response buscarStatus() {
+    public Response status() {
         return given()
                 .baseUri("https://dummyjson.com")
                 .when()
