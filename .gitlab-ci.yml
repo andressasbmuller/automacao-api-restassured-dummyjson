@@ -1,0 +1,17 @@
+image: maven:3.9-eclipse-temurin-17
+
+stages:
+  - build
+  - test
+
+build-job:
+  stage: build
+  script:
+    - echo "A compilar o projeto..."
+    - mvn test-compile
+
+test-job:
+  stage: test
+  script:
+    - echo "A executar os testes automatizados..."
+    - mvn test
