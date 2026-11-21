@@ -1,0 +1,30 @@
+-> Automação de Testes API com RestAssured e DummyJSON
+
+
+Projeto de testes automatizados para validação de endpoints de produtos, utilizadores e autenticação, desenvolvido em Java com RestAssured e TestNG.
+
+
+Tecnologias Utilizadas
+-Java 17
+-RestAssured
+-TestNG
+-Jackson Databind
+-Maven
+
+
+
+Bugs identificados e sugestão de melhorias
+- Na api dummyjson.com/users fora identificados os atributos: stateCode, country, crypto e role, que não estão declarados na documentação API
+- A api dummyjson.com/auth/products não mostra produtos eletrônicos, conforme documentação, somente de outras categorias
+- As seguintes apis não tem validação de protocolo de segurança HTTPS, além disso, não possuem validação de autenticação, permitindo que qualquer usuário consiga adicionar produtos, consultar produtos e usuários, validar status da requisição e logar no sistema, mesmo sem estar autenticado:
+    - dummyjson.com/test
+    - dummyjson.com/users
+    - dummyjson.com/products
+    - dummyjson.com/products/{id}
+- A api https://dummyjson.com/products/add sem protocolo HTTPS está retornando status code 404 com mensagem de "Product with id 'add' not found", onde deveria haver validação e tratamento correto com status code 426 e response body "error": "HTTPS is required to access this API."
+- A api https://dummyjson.com/auth/login ao fazer a chamada sem protocolo HTTPS, está retornando status code "404 not found", onde deveria haver validação e tratamento correto com status code 426 e response body "error": "HTTPS is required to access this API."
+- As apis dummyjson.com/users e dummyjson.com/products, por serem listas, não possuem paginação, o que pode gerar problemas de performance e consumo de memória em casos de grande volume de dados.
+- Ao enviar a requisição dummyjson.com/products/{id}, está retornando status code 404 not found com a mensagem "Product with id '{id}' not found", mas deveria ter um tratamento de exceção correto, como status code 400 ou 422, com uma mensagem de erro informando que deve ser informado o id do produto que se deseja buscar.
+- Enviar a requisição da api https://dummyjson.com/products/add com atributos inválidos, como por exemplo, "price": -1 e "title": null, está retornando status code 201 com a mensagem de sucesso, mas deveria haver validação e tratamento correto com status code 400 ou 422, com uma mensagem de erro informando que os atributos são inválidos.
+- Enviar a requisição da api https://dummyjson.com/products/add sem body request, está retornando status code 201 com body response com id criado, mas deveria haver validação e tratamento correto com status code 400 ou 422, com uma mensagem de erro informando que o body request é obrigatório.
+- A api dummyjson.com/auth/products deveria retornar a listagem de produtos eletrônicos por usuário autenticado, mas está retornando avaliações de produtos de outras categorias, o que não condiz com a documentação da API.
