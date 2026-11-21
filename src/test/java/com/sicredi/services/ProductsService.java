@@ -31,7 +31,7 @@ public class ProductsService {
                 .get(PRODUCT_ENDPOINT + "/{id}");
     }
 
-    public Response listarProdutosSemAutorizacao() {
+    public Response listarProducts(){
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
@@ -39,12 +39,30 @@ public class ProductsService {
                 .get(PRODUCT_ENDPOINT);
     }
 
+    public Response listarProdutosSemAutorizacao() {
+        return given()
+                .contentType(ContentType.JSON)
+                .baseUri("https://dummyjson.com")
+                .header("Authorization", "Bearer" + loginService.gerarTokenInvalido())
+                .when()
+                .get(AUTH_PRODUCT_ENDPOINT);
+    }
+
 
     public Response listarProdutosComAutorizacao() {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri("https://dummyjson.com")
-                .header("Authorization", "Bearer " + LoginService.gerarToken())
+                .header("Authorization", "Bearer " + loginService.gerarToken())
+                .when()
+                .get(AUTH_PRODUCT_ENDPOINT);
+    }
+
+    public Response listarProdutosComTokenExpirado() {
+        return given()
+                .contentType(ContentType.JSON)
+                .baseUri("https://dummyjson.com")
+                .header("Authorization", "Bearer token_expirado")
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }

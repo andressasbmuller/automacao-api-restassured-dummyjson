@@ -15,12 +15,12 @@ public class StatusTest {
 
     private StatusService statusService;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
         statusService = new StatusService();
     }
 
-    @Test(description = "Buscar status da aplicação")
+    @Test(groups = {"smoke", "regression"})
     public void buscarStatus() {
         Response response = statusService.buscarStatus();
 

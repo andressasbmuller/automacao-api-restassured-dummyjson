@@ -15,12 +15,12 @@ public class NegativeLoginTest {
 
     private LoginService loginService;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         loginService = new LoginService();
     }
 
-    @Test
+    @Test(groups = {"regression"})
     public void naoDeveRealizarLoginComSenhaInvalida() {
         LoginRequest payload = new LoginRequest("emilys", "teste");
         Response response = loginService.naoDeveRealizarLoginComSenhaInvalida(payload);
@@ -33,7 +33,7 @@ public class NegativeLoginTest {
 
     }
 
-    @Test
+    @Test(groups = {"regression"})
     public void naoDeveRealizarLoginComUsuarioInvalido() {
         LoginRequest payload = new LoginRequest("teste", "emilyspass");
 
@@ -47,7 +47,7 @@ public class NegativeLoginTest {
 
     }
 
-    @Test
+    @Test(groups = {"regression"})
     public void naoDeveRealizarLoginComCredenciaisInvalidas() {
         LoginRequest payload = new LoginRequest("teste", "teste");
 
@@ -61,7 +61,7 @@ public class NegativeLoginTest {
 
     }
 
-    @Test
+    @Test(groups = {"regression"})
     public void naoDeveRealizarLoginSemCredenciais() {
         LoginRequest payload = new LoginRequest(" ", " ");
 

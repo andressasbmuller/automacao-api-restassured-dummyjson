@@ -10,8 +10,19 @@ build-job:
     - echo "A compilar o projeto..."
     - mvn test-compile
 
-test-job:
+smoke_tests:
   stage: test
   script:
-    - echo "A executar os testes automatizados..."
-    - mvn test
+    - mvn test -Dgroups="smoke"
+
+regression_tests:
+  stage: test
+  script:
+    - mvn test -Dgroups="regression"
+  rules:
+    # Roda automaticamente apenas em pipelines agendadas (Schedules)
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    # Nas branches normais (como a sua 'feature'), fica como botão manual (Play)
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      allow_failure: true

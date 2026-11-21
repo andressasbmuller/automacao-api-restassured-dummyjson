@@ -14,12 +14,12 @@ public class UsersTest {
 
     private UsersService usersService;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
         usersService = new UsersService();
     }
 
-    @Test(description = "Buscar usuários")
+    @Test(groups = {"smoke", "regression"})
     public void buscarUsuarios() {
         Response response = usersService.buscarUsers();
 

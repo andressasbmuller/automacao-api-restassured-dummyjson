@@ -18,12 +18,12 @@ public class LoginTest {
     private LoginService loginService;
     private LoginResponse loginResponse;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         loginService = new LoginService();
     }
 
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void deveRealizarLoginComSucesso() {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");

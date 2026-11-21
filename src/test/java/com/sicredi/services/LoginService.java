@@ -70,4 +70,16 @@ public class LoginService {
                 .as(LoginResponse.class)
                 .getAccessToken();
     }
+
+    public static String gerarTokenInvalido() {
+
+        LoginRequest payload = new LoginRequest("emilys", "senha_invalida");
+
+        return realizarLoginComCredenciaisValidas(payload)
+                .then()
+                .statusCode(403)
+                .extract()
+                .as(LoginResponse.class)
+                .getAccessToken();
+    }
 }

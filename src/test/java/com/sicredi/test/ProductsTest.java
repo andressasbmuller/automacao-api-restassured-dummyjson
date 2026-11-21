@@ -16,12 +16,12 @@ public class ProductsTest {
 
     private ProductsService productService;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setup() {
         productService = new ProductsService();
     }
 
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void buscarProductPorId() {
         Response response = productService.buscarProductPorId(1);
         response.then().log().body().statusCode(SC_OK);
@@ -31,17 +31,7 @@ public class ProductsTest {
         assertNotNull(product.getTitle());
     }
 
-    @Test
-    public void listarProdutosSemAutorizacao() {
-        Response response = productService.listarProdutosSemAutorizacao();
-        response.then().log().body().statusCode(SC_OK);
-
-        ProductsListResponse productList = response.as(ProductsListResponse.class);
-        assertNotNull(productList.getProducts().toString(), "A lista de produtos não pode ser nula");
-        assertEquals(productList.getProducts().size(), 30);
-    }
-
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void listarProdutosComAutorizacao() {
         Response response = productService.listarProdutosComAutorizacao();
         response.then().log().body().statusCode(SC_OK);
@@ -51,7 +41,7 @@ public class ProductsTest {
 
     }
 
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void adicionarProduct() {
         ProductsRequest payload = new ProductsRequest("Perfume Oil","Mega Discount, Impression of A...",13,8.4, 4.26,65,"Impression of Acqua Di Gio","fragrances","https://i.dummyjson.com/data/products/11/thumnail.jpg");
 
@@ -61,6 +51,16 @@ public class ProductsTest {
         ProductsResponse product = response.as(ProductsResponse.class);
         assertNotNull(product.getId().toString(), "O ID do produto não pode ser nulo");
         assertEquals(product.getTitle(), "Perfume Oil", "O título do produto está incorreto");
+    }
+
+    @Test(groups = {"smoke", "regression"})
+    public void listarProducts(){
+
+        Response response = productService.listarProducts();
+        response.then().log().body().statusCode(SC_OK);
+        ProductsListResponse productsList = response.as(ProductsListResponse.class);
+        assertNotNull(productsList.getProducts().toString(), "A lista de produtos não pode ser nula");
+        assertEquals(productsList.getProducts().size(), 30);
     }
 
 }
