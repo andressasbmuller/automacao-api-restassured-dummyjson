@@ -1,6 +1,4 @@
 -> Automação de Testes API com RestAssured e DummyJSON
-
-
 Projeto de testes automatizados para validação de endpoints de produtos, utilizadores e autenticação, desenvolvido em Java com RestAssured e TestNG.
 
 
@@ -11,6 +9,13 @@ Tecnologias Utilizadas
 -Jackson Databind
 -Maven
 
+Como executar:
+
+Para executar cenários de smoke, execute o seguinte comando no terminal:
+-mvn test -Dtest=Smoke
+
+Para executar cenários de regressão, execute o seguinte comando no terminal:
+-mvn test -Dtest=Regression
 
 
 Bugs identificados e sugestão de melhorias
