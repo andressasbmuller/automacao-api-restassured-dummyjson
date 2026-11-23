@@ -23,8 +23,7 @@ public class StatusTest {
     public void status() {
         Response response = statusService.status();
 
-        response.then().statusCode(SC_OK);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_OK);
         assertEquals(response.jsonPath().getString("status"), "ok");
 
 

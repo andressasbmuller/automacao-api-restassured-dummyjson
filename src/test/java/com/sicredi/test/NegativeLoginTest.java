@@ -27,8 +27,7 @@ public class NegativeLoginTest {
     public void invalidPasswordLogin() {
         LoginRequest payload = new LoginRequest("emilys", "teste");
         Response response = loginService.invalidPasswordLogin(payload);
-        response.then().statusCode(SC_BAD_REQUEST);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertNotNull(error, "A resposta de erro não pode ser nula");
@@ -41,8 +40,7 @@ public class NegativeLoginTest {
         LoginRequest payload = new LoginRequest("teste", "emilyspass");
 
         Response response = loginService.loginWithInvalidUser(payload);
-        response.then().statusCode(SC_BAD_REQUEST);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid credentials", error.getMessage());
@@ -54,8 +52,7 @@ public class NegativeLoginTest {
         LoginRequest payload = new LoginRequest("teste", "teste");
 
         Response response = loginService.loginWithInvalidCredencials(payload);
-        response.then().statusCode(SC_BAD_REQUEST);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid credentials", error.getMessage());
@@ -67,8 +64,7 @@ public class NegativeLoginTest {
         LoginRequest payload = new LoginRequest(" ", " ");
 
         Response response = loginService.loginWithoutCredencials(payload);
-        response.then().statusCode(SC_BAD_REQUEST);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid credentials", error.getMessage());

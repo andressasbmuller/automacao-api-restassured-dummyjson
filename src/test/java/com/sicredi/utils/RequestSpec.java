@@ -1,8 +1,12 @@
 package com.sicredi.utils;
 
+import com.sicredi.objects.request.LoginRequest;
+import com.sicredi.objects.response.LoginResponse;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
+
+import static com.sicredi.services.LoginService.loginWithValidCredentials;
 
 public class RequestSpec {
 
@@ -12,5 +16,17 @@ public class RequestSpec {
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .build();
+    }
+
+    public static String token() {
+
+        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
+
+        return loginWithValidCredentials(payload)
+                .then()
+                .statusCode(200)
+                .extract()
+                .as(LoginResponse.class)
+                .getAccessToken();
     }
 }

@@ -54,16 +54,4 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
 
-    public static String token() {
-
-        LoginRequest payload = new LoginRequest("emilys", "emilyspass");
-
-        return loginWithValidCredentials(payload)
-                .then()
-                .statusCode(200)
-                .extract()
-                .as(LoginResponse.class)
-                .getAccessToken();
-    }
-
 }

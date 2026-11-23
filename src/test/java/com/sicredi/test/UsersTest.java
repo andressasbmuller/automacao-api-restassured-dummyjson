@@ -25,8 +25,7 @@ public class UsersTest {
     public void listUsers() {
         Response response = usersService.listUsers();
 
-        response.then().statusCode(SC_OK);
-        response.then().log().body();
+        response.then().log().body().statusCode(SC_OK);
 
         UsersListResponse usersListResponse = response.as(UsersListResponse.class);
         assertEquals(usersListResponse.getUsers().size(), 30);

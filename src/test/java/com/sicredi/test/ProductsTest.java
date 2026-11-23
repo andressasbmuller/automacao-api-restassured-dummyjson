@@ -25,17 +25,22 @@ public class ProductsTest {
 
     @Test(groups = {"smoke", "regression"})
     public void productById() {
-        Response response = productService.productById(1);
-        response.then().log().body().statusCode(SC_OK);
-        ProductsResponse product = response.as(ProductsResponse.class);
 
+        Response response = productService.productById(1);
+
+        response.then().log().body().statusCode(SC_OK);
+
+        ProductsResponse product = response.as(ProductsResponse.class);
         assertEquals(product.getId(), 1);
     }
 
     @Test(groups = {"smoke", "regression"})
     public void listProductsWithAuthorization() {
+
         Response response = productService.listProductsWithAuthorization();
+
         response.then().log().body().statusCode(SC_OK);
+
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertEquals(productsList.getProducts().size(), 30);
 
@@ -43,6 +48,7 @@ public class ProductsTest {
 
     @Test(groups = {"smoke", "regression"})
     public void addProduct() {
+
         ProductsRequest payload = new ProductsRequest("Perfume Oil","Mega Discount, Impression of A...",13,8.4, 4.26,65,"Impression of Acqua Di Gio","fragrances","https://i.dummyjson.com/data/products/11/thumnail.jpg");
 
         Response response = productService.addProduct(payload);
@@ -57,6 +63,7 @@ public class ProductsTest {
 
         Response response = productService.listProducts();
         response.then().log().body().statusCode(SC_OK);
+
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertEquals(productsList.getProducts().size(), 30);
     }
