@@ -1,16 +1,17 @@
 package com.sicredi.test;
 
-
 import com.sicredi.objects.request.LoginRequest;
 import com.sicredi.objects.response.LoginResponse;
 import com.sicredi.services.LoginService;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertNotNull;
+
 
 
 public class LoginTest {
@@ -18,8 +19,9 @@ public class LoginTest {
     private LoginService loginService;
     private LoginResponse loginResponse;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeClass(alwaysRun = true)
     public void setUp() {
+        RestAssured.filters(new AllureRestAssured());
         loginService = new LoginService();
     }
 

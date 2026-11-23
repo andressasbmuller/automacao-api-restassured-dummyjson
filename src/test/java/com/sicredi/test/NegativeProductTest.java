@@ -2,20 +2,23 @@ package com.sicredi.test;
 
 import com.sicredi.objects.response.ErrorsResponse;
 import com.sicredi.services.ProductsService;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertNotNull;
+
 
 public class NegativeProductTest {
 
     private ProductsService productsService;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeClass(alwaysRun = true)
     public void setup() {
+        RestAssured.filters(new AllureRestAssured());
         productsService = new ProductsService();
     }
 

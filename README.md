@@ -12,10 +12,10 @@ Tecnologias Utilizadas
 Como executar:
 
 Para executar cenários de smoke, execute o seguinte comando no terminal:
--mvn test -Dtest=Smoke
+- mvn test -Dgroups="smoke"
 
 Para executar cenários de regressão, execute o seguinte comando no terminal:
--mvn test -Dtest=Regression
+- mvn test -Dgroups="Regression"
 
 desafio-sicredi/
 ├── src
@@ -69,3 +69,4 @@ Bugs identificados e sugestão de melhorias
 - Enviar a requisição da api https://dummyjson.com/products/add sem body request, está retornando status code 201 com body response com id criado, mas deveria haver validação e tratamento correto com status code 400 ou 422, com uma mensagem de erro informando que o body request é obrigatório.
 - A api dummyjson.com/auth/products deveria retornar a listagem de produtos eletrônicos por usuário autenticado, mas está retornando avaliações de produtos de outras categorias, o que não condiz com a documentação da API.
 - Nos testes funcionais via Postman da api dummyjson.com/auth/products com os usuários de roles: user, moderator e admin, o retorno foi status code 200, não sendo possível validar com usuário sem autorização, pois todos os usuários possuem acesso a listagem de produtos.
+- A api https://dummyjson.com/products/add envia o atributo "price" com Integer, mas nas consultas de dummyjson.com/products e dummyjson.com/products/1 retornam o atributo como double.

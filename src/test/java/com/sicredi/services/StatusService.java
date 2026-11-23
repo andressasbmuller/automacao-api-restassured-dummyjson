@@ -1,6 +1,6 @@
 package com.sicredi.services;
 
-
+import com.sicredi.utils.RequestSpec;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
 
@@ -11,7 +11,7 @@ public class StatusService {
 
     public Response status() {
         return given()
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .when()
                 .get(STATUS_ENDPOINT);
     }

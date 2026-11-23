@@ -1,9 +1,8 @@
 package com.sicredi.services;
 
+import com.sicredi.utils.RequestSpec;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
-import static java.lang.System.getProperty;
-
 
 public class UsersService {
 
@@ -11,7 +10,7 @@ public class UsersService {
 
     public Response listUsers() {
         return given()
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .when()
                 .get(USERS_ENDPOINT);
     }

@@ -2,7 +2,7 @@ package com.sicredi.services;
 
 import com.sicredi.objects.request.LoginRequest;
 import com.sicredi.objects.response.LoginResponse;
-import io.restassured.http.ContentType;
+import com.sicredi.utils.RequestSpec;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -15,16 +15,14 @@ public class LoginService {
 
     public static Response loginWithValidCredentials(LoginRequest payload) {
         return given()
-                .baseUri("https://dummyjson.com")
-                .contentType(ContentType.JSON)
+                .spec(RequestSpec.basicSpec())
                 .body(payload)
                 .when()
                 .post(LOGIN_ENDPOINT);
     }
     public Response invalidPasswordLogin(LoginRequest payload) {
         return given()
-                .baseUri("https://dummyjson.com")
-                .contentType(ContentType.JSON)
+                .spec(RequestSpec.basicSpec())
                 .log().all()
                 .body(payload)
                 .when()
@@ -33,8 +31,7 @@ public class LoginService {
 
     public Response loginWithInvalidUser(LoginRequest payload) {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .log().all()
                 .body(payload)
                 .when()
@@ -42,8 +39,7 @@ public class LoginService {
     }
     public Response loginWithInvalidCredencials(LoginRequest payload) {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .log().all()
                 .body(payload)
                 .when()
@@ -51,8 +47,7 @@ public class LoginService {
     }
     public Response loginWithoutCredencials(LoginRequest payload) {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .log().all()
                 .body(payload)
                 .when()

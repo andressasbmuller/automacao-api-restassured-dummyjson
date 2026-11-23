@@ -1,6 +1,6 @@
 package com.sicredi.services;
 
-import io.restassured.http.ContentType;
+import com.sicredi.utils.RequestSpec;
 import io.restassured.response.Response;
 import com.sicredi.objects.request.ProductsRequest;
 
@@ -15,8 +15,7 @@ public class ProductsService {
 
     public Response addProduct(ProductsRequest payload) {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .body(payload)
                 .when()
                 .post(PRODUCT_ENDPOINT + "/add");
@@ -24,8 +23,7 @@ public class ProductsService {
 
     public Response productById(int id) {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .pathParam("id", id)
                 .when()
                 .get(PRODUCT_ENDPOINT + "/{id}");
@@ -33,16 +31,14 @@ public class ProductsService {
 
     public Response listProducts(){
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .when()
                 .get(PRODUCT_ENDPOINT);
     }
 
     public Response listProductsWithAuthorization() {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .header("Authorization", "Bearer " + loginService.token())
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
@@ -50,8 +46,7 @@ public class ProductsService {
 
     public Response listProductsWithExpiredToken() {
         return given()
-                .contentType(ContentType.JSON)
-                .baseUri("https://dummyjson.com")
+                .spec(RequestSpec.basicSpec())
                 .header("Authorization", "Bearer expired_token")
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);

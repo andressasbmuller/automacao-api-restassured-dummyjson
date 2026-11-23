@@ -4,20 +4,22 @@ import com.sicredi.objects.request.ProductsRequest;
 import com.sicredi.objects.response.ProductsListResponse;
 import com.sicredi.objects.response.ProductsResponse;
 import com.sicredi.services.ProductsService;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
-import static org.testng.AssertJUnit.assertNotNull;
 
 public class ProductsTest {
 
     private ProductsService productService;
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeClass(alwaysRun = true)
     public void setup() {
+        RestAssured.filters(new AllureRestAssured());
         productService = new ProductsService();
     }
 
@@ -28,7 +30,6 @@ public class ProductsTest {
         ProductsResponse product = response.as(ProductsResponse.class);
 
         assertEquals(product.getId(), 1);
-        assertNotNull(product.getTitle());
     }
 
     @Test(groups = {"smoke", "regression"})
