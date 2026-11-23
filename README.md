@@ -17,6 +17,41 @@ Para executar cenários de smoke, execute o seguinte comando no terminal:
 Para executar cenários de regressão, execute o seguinte comando no terminal:
 -mvn test -Dtest=Regression
 
+desafio-sicredi/
+├── src
+│   ├── main
+│   │   └── java
+│   └── test
+│       └── java
+│           └── com
+│               └── sicredi
+│                   ├── objects
+│                   │   ├── request
+│                   │   │   ├── LoginRequest.java
+│                   │   │   └── ProductsRequest.java
+│                   │   └── response
+│                   │       ├── ErrorsResponse.java
+│                   │       ├── LoginResponse.java
+│                   │       ├── ProductsListResponse.java
+│                   │       ├── ProductsResponse.java
+│                   │       ├── StatusResponse.java
+│                   │       └── UsersListResponse.java
+│                   ├── services
+│                   │   ├── LoginService.java
+│                   │   ├── ProductsService.java
+│                   │   ├── StatusService.java
+│                   │   └── UsersService.java
+│                   └── test
+│                       ├── LoginTest.java
+│                       ├── NegativeLoginTest.java
+│                       ├── NegativeProductTest.java
+│                       ├── ProductsTest.java
+│                       ├── StatusTest.java
+│                       └── UsersTest.java
+├── .gitignore
+├── .gitlab-ci.yml
+├── README.md
+└── pom.xml
 
 Bugs identificados e sugestão de melhorias
 - Na api dummyjson.com/users fora identificados os atributos: stateCode, country, crypto e role, que não estão declarados na documentação API
