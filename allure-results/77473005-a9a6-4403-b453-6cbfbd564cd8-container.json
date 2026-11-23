@@ -1,1 +1,0 @@
-{"uuid":"77473005-a9a6-4403-b453-6cbfbd564cd8","name":"com.sicredi.test.LoginTest","children":["dfc9a146-f4e2-4fbd-b561-620fe592033d"],"befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1795465916456,"stop":1795465916916}],"afters":[],"start":1795465916383,"stop":1795465923558}

@@ -1,1 +1,0 @@
-{"uuid":"9de9dc9e-73f6-4a78-af40-291840c1f14f","name":"com.sicredi.test.StatusTest","children":["8b968b98-31f6-41b6-971e-c97d398c0cfa"],"befores":[{"name":"setup","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1795462549370,"stop":1795462549373}],"afters":[],"start":1795462541667,"stop":1795462550837}
