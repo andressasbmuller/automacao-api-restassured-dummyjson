@@ -31,9 +31,12 @@ allure_report:
   stage: report
   image: frankescobar/allure-docker-service:latest
   when: always
-  dependencies:
-    - smoke_tests
-    - regression_tests
+  needs:
+    - job: smoke_tests
+      artifacts: true
+    - job: regression_tests
+      optional: true
+      artifacts: true
   script:
     - allure generate target/allure-results --clean -o allure-report
   artifacts:
