@@ -24,7 +24,7 @@ regression_tests:
     - if: $CI_PIPELINE_SOURCE == "schedule"
     # Nas branches normais (como a sua 'feature'), fica como botão manual (Play)
     - if: $CI_COMMIT_BRANCH
-      when: always
+      when: manual
       allow_failure: true
 
 allure_report:
