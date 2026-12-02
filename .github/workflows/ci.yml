@@ -104,9 +104,12 @@ jobs:
           cache: "maven"
 
       - name: Instalar Allure CLI
-        uses: simple-elf/setup-allure@v1.7
-        with:
-          allure_version: 2.27.0
+        run: |
+          ALLURE_VERSION="2.27.0"
+          curl -sSL "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz" -o /tmp/allure.tgz
+          sudo tar -zxf /tmp/allure.tgz -C /opt/
+          sudo ln -sf "/opt/allure-${ALLURE_VERSION}/bin/allure" /usr/local/bin/allure
+          allure --version
 
       - name: Baixar resultados do Allure (Smoke)
         uses: actions/download-artifact@v4
