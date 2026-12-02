@@ -92,8 +92,21 @@ jobs:
     needs: [ smoke_tests, regression_tests ]
     if: always()
     runs-on: ubuntu-latest
-    container:
-      image: frankescobar/allure-docker-service:latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 e cache Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Baixar resultados do Allure (Smoke)
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-results-smoke
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
