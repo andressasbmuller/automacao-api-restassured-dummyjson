@@ -1,0 +1,125 @@
+name: Testes Automatizados (Smoke, Regression e Allure)
+
+on:
+  push:
+    branches: [ "main", "develop", "feature/**" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+  schedule:
+
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      run_regression:
+        description: "Executar suíte de regressão (regression)?"
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 e cache Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Compilar projeto
+        run: mvn -B test-compile
+
+  smoke_tests:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 e cache Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Executar testes Smoke
+        run: mvn -B test -Dgroups="smoke"
+
+      - name: Publicar resultados do Allure (Smoke)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-smoke
+          path: target/allure-results
+          retention-days: 1
+          if-no-files-found: ignore
+
+  regression_tests:
+    needs: build
+    # Roda automaticamente em schedules ou quando disparado manualmente via workflow_dispatch
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_regression)
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 e cache Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Executar testes de Regressão
+        run: mvn -B test -Dgroups="regression"
+
+      - name: Publicar resultados do Allure (Regression)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-regression
+          path: target/allure-results
+          retention-days: 1
+          if-no-files-found: ignore
+
+  allure_report:
+    needs: [ smoke_tests, regression_tests ]
+    if: always()
+    runs-on: ubuntu-latest
+    container:
+      image: frankescobar/allure-docker-service:latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Baixar resultados do Allure (Smoke)
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-results-smoke
+          path: target/allure-results
+        continue-on-error: true
+
+      - name: Baixar resultados do Allure (Regression)
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-results-regression
+          path: target/allure-results
+        continue-on-error: true
+
+      - name: Gerar relatório Allure
+        run: allure generate target/allure-results --clean -o allure-report
+
+      - name: Publicar relatório Allure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 7
+          if-no-files-found: ignore

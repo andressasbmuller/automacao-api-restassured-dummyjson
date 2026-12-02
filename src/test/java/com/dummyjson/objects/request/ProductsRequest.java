@@ -1,4 +1,4 @@
-package com.sicredi.objects.request;
+package com.dummyjson.objects.request;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

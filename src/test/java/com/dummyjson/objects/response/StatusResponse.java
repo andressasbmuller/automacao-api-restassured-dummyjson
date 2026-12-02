@@ -1,4 +1,4 @@
-package com.sicredi.objects.response;
+package com.dummyjson.objects.response;
 
 
 import lombok.Getter;

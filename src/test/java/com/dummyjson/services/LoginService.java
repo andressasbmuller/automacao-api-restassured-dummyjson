@@ -1,11 +1,8 @@
-package com.sicredi.services;
+package com.dummyjson.services;
 
-import com.sicredi.objects.request.LoginRequest;
-import com.sicredi.objects.response.LoginResponse;
-import com.sicredi.utils.RequestSpec;
+import com.dummyjson.objects.request.LoginRequest;
+import com.dummyjson.utils.RequestSpec;
 import io.restassured.response.Response;
-
-import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
