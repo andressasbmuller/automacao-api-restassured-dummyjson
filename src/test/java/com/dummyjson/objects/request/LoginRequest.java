@@ -1,6 +1,5 @@
-package com.sicredi.objects.request;
+package com.dummyjson.objects.request;
 
-import io.restassured.response.Response;
 import lombok.Getter;
 import lombok.Setter;
 

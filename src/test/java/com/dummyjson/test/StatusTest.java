@@ -1,6 +1,6 @@
-package com.sicredi.test;
+package com.dummyjson.test;
 
-import com.sicredi.services.StatusService;
+import com.dummyjson.services.StatusService;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;

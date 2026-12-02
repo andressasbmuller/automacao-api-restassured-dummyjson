@@ -1,7 +1,7 @@
-package com.sicredi.test;
+package com.dummyjson.test;
 
-import com.sicredi.objects.response.ErrorsResponse;
-import com.sicredi.services.ProductsService;
+import com.dummyjson.objects.response.ErrorsResponse;
+import com.dummyjson.services.ProductsService;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
@@ -10,7 +10,6 @@ import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
-
 
 public class NegativeProductTest {
 

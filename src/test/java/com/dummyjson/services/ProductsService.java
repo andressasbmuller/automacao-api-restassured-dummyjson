@@ -1,8 +1,8 @@
-package com.sicredi.services;
+package com.dummyjson.services;
 
-import com.sicredi.utils.RequestSpec;
+import com.dummyjson.utils.RequestSpec;
 import io.restassured.response.Response;
-import com.sicredi.objects.request.ProductsRequest;
+import com.dummyjson.objects.request.ProductsRequest;
 
 import static io.restassured.RestAssured.given;
 

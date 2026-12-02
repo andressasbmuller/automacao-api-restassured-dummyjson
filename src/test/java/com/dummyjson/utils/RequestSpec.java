@@ -1,12 +1,12 @@
-package com.sicredi.utils;
+package com.dummyjson.utils;
 
-import com.sicredi.objects.request.LoginRequest;
-import com.sicredi.objects.response.LoginResponse;
+import com.dummyjson.objects.request.LoginRequest;
+import com.dummyjson.objects.response.LoginResponse;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
-import static com.sicredi.services.LoginService.loginWithValidCredentials;
+import static com.dummyjson.services.LoginService.loginWithValidCredentials;
 
 public class RequestSpec {
 
