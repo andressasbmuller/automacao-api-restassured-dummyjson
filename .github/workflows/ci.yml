@@ -103,13 +103,10 @@ jobs:
           distribution: "temurin"
           cache: "maven"
 
-      - name: Baixar resultados do Allure (Smoke)
-        uses: actions/download-artifact@v4
+      - name: Instalar Allure CLI
+        uses: simple-elf/setup-allure@v1.7
         with:
-          name: allure-results-smoke
-    steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4
+          allure_version: 2.27.0
 
       - name: Baixar resultados do Allure (Smoke)
         uses: actions/download-artifact@v4
