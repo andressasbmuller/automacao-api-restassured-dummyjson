@@ -58,6 +58,9 @@ automacao-api-restassured-dummyjson/
 ├── README.md  
 └── pom.xml  
 
+Estratégias de testes:
+Foram desenvolvidos métodos de teste para validar os endpoints de autenticação, produtos, status e usuários. Os testes incluem cenários positivos e negativos, garantindo a cobertura adequada das funcionalidades da API. Além disso, validações de resposta, como códigos de status HTTP, mensagens de erro e dados retornados, foram implementadas para assegurar a conformidade com os requisitos da API.
+
 Bugs identificados e sugestão de melhorias  
 
 - Na api dummyjson.com/users fora identificados os atributos: stateCode, country, crypto e role, que não estão declarados na documentação API  
