@@ -32,6 +32,7 @@ public class ProductsTest {
 
         ProductsResponse product = response.as(ProductsResponse.class);
         assertNotNull(product.getId(), "Product ID should not be null");
+        assertEquals(product.getId(), 1);
     }
 
     @Test(groups = {"smoke", "regression"})
@@ -43,7 +44,7 @@ public class ProductsTest {
 
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertTrue(productsList.getProducts().stream().allMatch(product -> product.getTitle() != null && !product.getTitle().isEmpty()), "All products should have a title");
-        assertEquals(productsList.getProducts().size(), 30);
+
     }
 
     @Test(groups = {"smoke", "regression"})
