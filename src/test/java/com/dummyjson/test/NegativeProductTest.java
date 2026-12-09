@@ -25,20 +25,20 @@ public class NegativeProductTest {
     @DataProvider(name = "notFoundProductIds")
     public Object[][] provideProductIds() {
         return new Object[][]{
-                {0},
-                {-1},
-                {99999}
+                {0, SC_NOT_FOUND, "Product with id '" + 0 + "' not found"},
+                {-1, SC_NOT_FOUND, "Product with id '" + -1 + "' not found"},
+                {99999, SC_NOT_FOUND, "Product with id '" + 99999 + "' not found"}
         };
     }
     @Test(dataProvider = "notFoundProductIds",groups = {"regression"})
-    public void productNotFound(int invalidId){
+    public void productNotFound(int invalidId, int expectedStatusCode, String expectedMessage){
 
         Response response = productsService.productById(invalidId);
 
-        response.then().log().body().statusCode(SC_NOT_FOUND);
+        response.then().log().body().statusCode(expectedStatusCode);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals(error.getMessage(), "Product with id '" + invalidId + "' not found");
+        assertEquals(error.getMessage(), expectedMessage);
 
     }
 
