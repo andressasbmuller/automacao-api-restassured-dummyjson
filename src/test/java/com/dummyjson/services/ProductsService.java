@@ -39,7 +39,7 @@ public class ProductsService {
     public Response listProductsWithAuthorization() {
         return given()
                 .spec(RequestSpec.basicSpec())
-                .header("Authorization", "Bearer " + RequestSpec.token())
+                .header("Authorization", "Bearer " + AuthService.getToken())
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }
