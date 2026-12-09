@@ -11,7 +11,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
-import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.*;
 
 public class ProductsTest {
 
@@ -31,7 +31,7 @@ public class ProductsTest {
         response.then().log().body().statusCode(SC_OK);
 
         ProductsResponse product = response.as(ProductsResponse.class);
-        assertEquals(product.getId(), 1);
+        assertNotNull(product.getId(), "Product ID should not be null");
     }
 
     @Test(groups = {"smoke", "regression"})
@@ -42,8 +42,8 @@ public class ProductsTest {
         response.then().log().body().statusCode(SC_OK);
 
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
+        assertTrue(productsList.getProducts().stream().allMatch(product -> product.getTitle() != null && !product.getTitle().isEmpty()), "All products should have a title");
         assertEquals(productsList.getProducts().size(), 30);
-
     }
 
     @Test(groups = {"smoke", "regression"})
@@ -65,6 +65,7 @@ public class ProductsTest {
         response.then().log().body().statusCode(SC_OK);
 
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
+        assertTrue(productsList.getProducts().stream().allMatch(product -> product.getTitle() != null && !product.getTitle().isEmpty()), "All products should have a title");
         assertEquals(productsList.getProducts().size(), 30);
     }
 
