@@ -27,7 +27,7 @@ public class LoginTest {
     public void LoginWithValidCredentials() {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");
-        Response response = loginService.loginWithValidCredentials(payload);
+        Response response = loginService.login(payload);
         response.then().log().body().statusCode(SC_OK);
 
         loginResponse = response.as(LoginResponse.class);

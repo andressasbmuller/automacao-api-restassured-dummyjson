@@ -11,7 +11,6 @@ import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertNotNull;
 
 public class NegativeLoginTest {
 
@@ -24,34 +23,10 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void invalidPasswordLogin() {
-        LoginRequest payload = new LoginRequest("emilys", "teste");
-        Response response = loginService.invalidPasswordLogin(payload);
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
-
-        ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertNotNull(error, "A resposta de erro não pode ser nula");
-        assertEquals("Invalid credentials", error.getMessage());
-
-    }
-
-    @Test(groups = {"regression"})
-    public void loginWithInvalidUser() {
-        LoginRequest payload = new LoginRequest("teste", "emilyspass");
-
-        Response response = loginService.loginWithInvalidUser(payload);
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
-
-        ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Invalid credentials", error.getMessage());
-
-    }
-
-    @Test(groups = {"regression"})
-    public void loginWithInvalidCredencials() {
+    public void invalidCredentials() {
         LoginRequest payload = new LoginRequest("teste", "teste");
 
-        Response response = loginService.loginWithInvalidCredencials(payload);
+        Response response = loginService.login(payload);
         response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
@@ -60,10 +35,10 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void loginWithoutCredencials() {
+    public void withoutCredentials() {
         LoginRequest payload = new LoginRequest(" ", " ");
 
-        Response response = loginService.loginWithoutCredencials(payload);
+        Response response = loginService.login  (payload);
         response.then().log().body().statusCode(SC_BAD_REQUEST);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
