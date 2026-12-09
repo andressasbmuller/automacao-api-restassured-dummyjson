@@ -6,6 +6,7 @@ import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
@@ -21,15 +22,23 @@ public class NegativeProductTest {
         productsService = new ProductsService();
     }
 
-    @Test(groups = {"regression"})
-    public void productNotFound(){
+    @DataProvider(name = "notFoundProductIds")
+    public Object[][] provideProductIds() {
+        return new Object[][]{
+                {0},
+                {-1},
+                {99999}
+        };
+    }
+    @Test(dataProvider = "notFoundProductIds",groups = {"regression"})
+    public void productNotFound(int invalidId){
 
-        Response response = productsService.productById(99999);
+        Response response = productsService.productById(invalidId);
 
         response.then().log().body().statusCode(SC_NOT_FOUND);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Product with id '99999' not found", error.getMessage());
+        assertEquals(error.getMessage(), "Product with id '" + invalidId + "' not found");
 
     }
 
