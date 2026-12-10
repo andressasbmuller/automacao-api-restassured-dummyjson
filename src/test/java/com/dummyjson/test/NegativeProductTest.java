@@ -25,7 +25,6 @@ public class NegativeProductTest {
     @DataProvider(name = "notFoundProductIds")
     public Object[][] provideProductIds() {
         return new Object[][]{
-        
                 {0, SC_NOT_FOUND, "Product with id '" + 0 + "' not found"},
                 {-1, SC_NOT_FOUND, "Product with id '" + -1 + "' not found"},
                 {99999, SC_NOT_FOUND, "Product with id '" + 99999 + "' not found"}

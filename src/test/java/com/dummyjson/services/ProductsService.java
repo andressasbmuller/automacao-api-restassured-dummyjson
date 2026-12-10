@@ -11,7 +11,6 @@ public class ProductsService {
 
     private static final String PRODUCT_ENDPOINT = "/products";
     private static final String AUTH_PRODUCT_ENDPOINT = "/auth/products";
-    private final LoginService loginService = new LoginService();
 
     public Response addProduct(ProductsRequest payload) {
         return given()
