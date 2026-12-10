@@ -11,6 +11,7 @@ import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
+import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeProductTest {
 
@@ -51,6 +52,17 @@ public class NegativeProductTest {
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid/Expired Token!", error.getMessage());
 
+    }
+
+    @Test(groups = {"regression"})
+    public void createProductWithMalformedJson() {
+        String malformedJson = "{\"title\": , \"description\": \"Descrição válida\", \"price\": 50}";
+
+        Response response = productsService.addProductRaw(malformedJson);
+
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        ErrorsResponse error = response.as(ErrorsResponse.class);
+        assertTrue(error.getMessage().contains("is not valid JSON"));
     }
 
 

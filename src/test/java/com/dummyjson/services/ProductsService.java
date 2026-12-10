@@ -51,4 +51,12 @@ public class ProductsService {
                 .get(AUTH_PRODUCT_ENDPOINT);
     }
 
+    public Response addProductRaw(String rawPayload) {
+        return given()
+                .spec(RequestSpec.basicSpec())
+                .body(rawPayload)
+                .when()
+                .post("/products/add");
+    }
+
 }
