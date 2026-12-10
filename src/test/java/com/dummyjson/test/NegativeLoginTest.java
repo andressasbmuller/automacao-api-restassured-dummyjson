@@ -7,6 +7,7 @@ import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
@@ -22,15 +23,24 @@ public class NegativeLoginTest {
         loginService = new LoginService();
     }
 
-    @Test(groups = {"regression"})
-    public void invalidCredentials() {
-        LoginRequest payload = new LoginRequest("teste", "teste");
+    @DataProvider(name = "invalidLoginData")
+    public Object[][] invalidLoginData() {
+        return new Object[][]{
+                {"emilys", "senha_incorreta", SC_BAD_REQUEST, "Invalid credentials"},
+                {"usuario_inexistente", "emilyspass", SC_BAD_REQUEST, "Invalid credentials"},
+                {" ", " ", SC_BAD_REQUEST, "Invalid credentials"}
+        };
+    }
+
+    @Test(dataProvider = "invalidLoginData",groups = {"regression"})
+    public void shouldNotLoginWithInvalidData(String username, String password, int expectedStatus, String expectedMessage) {
+        LoginRequest payload = new LoginRequest(username, password);
 
         Response response = loginService.login(payload);
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        response.then().log().body().statusCode(expectedStatus);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Invalid credentials", error.getMessage());
+        assertEquals(error.getMessage(), expectedMessage);
 
     }
 
