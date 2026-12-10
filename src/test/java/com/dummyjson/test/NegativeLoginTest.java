@@ -56,5 +56,4 @@ public class NegativeLoginTest {
         response.then().log().body().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
-    }
 }
