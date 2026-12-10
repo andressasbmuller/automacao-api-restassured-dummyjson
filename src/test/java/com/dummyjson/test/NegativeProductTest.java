@@ -65,5 +65,16 @@ public class NegativeProductTest {
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }
 
+    @Test(groups = {"regression"})
+    public void listProductsWithoutToken() {
+
+        Response response = productsService.listProductsWithoutToken();
+
+        response.then().log().body().statusCode(SC_UNAUTHORIZED);
+        ErrorsResponse error = response.as(ErrorsResponse.class);
+        assertEquals(error.getMessage(), "Access Token is required");
+
+    }
+
 
 }
