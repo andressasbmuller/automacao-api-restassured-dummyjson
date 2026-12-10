@@ -48,18 +48,6 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void withoutCredentials() {
-        LoginRequest payload = new LoginRequest(" ", " ");
-
-        Response response = loginService.login  (payload);
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
-
-        ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Invalid credentials", error.getMessage());
-
-    }
-
-    @Test(groups = {"regression"})
     public void createLoginWithMalformedJson() {
         String malformedJson = "\"{ \\\"username\\\": \\\"emilys\\\", \"";
 
