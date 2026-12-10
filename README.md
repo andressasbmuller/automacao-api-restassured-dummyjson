@@ -61,6 +61,24 @@ automacao-api-restassured-dummyjson/
 Estratégias de testes:
 Foram desenvolvidos métodos de teste para validar os endpoints de autenticação, produtos, status e usuários. Os testes incluem cenários positivos e negativos, garantindo a cobertura adequada das funcionalidades da API. Além disso, validações de resposta, como códigos de status HTTP, mensagens de erro e dados retornados, foram implementadas para assegurar a conformidade com os requisitos da API.
 
+
+Cenários Negativos e Edge Cases
+- Autenticação (NegativeLoginTest — @DataProvider):
+  - Tentativa de login com senha incorreta (400 Bad Request — "Invalid credentials").   
+  - Tentativa de login com usuário inexistente (400 Bad Request — "Invalid credentials").   
+  - Envio de campos nulos ou vazios (400 Bad Request — "Username and password required").  
+  
+- Produtos (NegativeProductTest — @DataProvider & Edge Cases):
+  - Busca por IDs inexistentes ou inválidos (0, -1, 99999) validando 404 Not Found e mensagem do contrato.   
+  - Envio de payload JSON malformado (400 Bad Request — "is not valid JSON").   
+  - Requisição em rota protegida (/auth/products) com token expirado (401 Unauthorized — "Invalid/Expired Token!").   
+  - Requisição em rota protegida (/auth/products) sem header Authorization (401 Unauthorized — "Access Token is required").
+
+Limitações Conhecidas do Ambiente (DummyJSON)
+Respostas 5xx (Server Error): Por utilizar a API pública de terceiros DummyJSON sem camada de mock intermediária (como WireMock), cenários de falha interna de servidor (500, 502, 503) não são forçados na suíte automatizada.
+
+Persistência e Validação de Escrita: Endpoints de criação/alteração na DummyJSON simulam o retorno de sucesso sem persistir dados em banco e sem aplicar validações rígidas de campos obrigatórios no cadastro de produtos.
+
 Bugs identificados e sugestão de melhorias  
 
 - Na api dummyjson.com/users fora identificados os atributos: stateCode, country, crypto e role, que não estão declarados na documentação API  
