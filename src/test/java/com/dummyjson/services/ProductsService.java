@@ -59,4 +59,11 @@ public class ProductsService {
                 .post(PRODUCT_ENDPOINT);
     }
 
+    public Response listProductsWithoutToken() {
+        return given()
+                .spec(RequestSpec.basicSpec())
+                .when()
+                .get(AUTH_PRODUCT_ENDPOINT);
+    }
+
 }
