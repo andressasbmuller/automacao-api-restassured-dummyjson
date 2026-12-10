@@ -56,7 +56,7 @@ public class ProductsService {
                 .spec(RequestSpec.basicSpec())
                 .body(rawPayload)
                 .when()
-                .post("/products/add");
+                .post(PRODUCT_ENDPOINT);
     }
 
 }

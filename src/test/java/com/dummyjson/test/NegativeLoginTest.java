@@ -12,6 +12,7 @@ import org.testng.annotations.Test;
 
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.assertEquals;
+import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeLoginTest {
 
@@ -54,5 +55,16 @@ public class NegativeLoginTest {
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid credentials", error.getMessage());
 
+    }
+
+    @Test(groups = {"regression"})
+    public void createProductWithMalformedJson() {
+        String malformedJson = "\"{ \\\"username\\\": \\\"emilys\\\", \"";
+
+        Response response = loginService.loginRaw(malformedJson);
+
+        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        ErrorsResponse error = response.as(ErrorsResponse.class);
+        assertTrue(error.getMessage().contains("is not valid JSON"));
     }
 }
