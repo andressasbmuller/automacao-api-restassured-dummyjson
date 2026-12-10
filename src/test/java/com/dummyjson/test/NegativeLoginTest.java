@@ -58,7 +58,7 @@ public class NegativeLoginTest {
     }
 
     @Test(groups = {"regression"})
-    public void createProductWithMalformedJson() {
+    public void createLoginWithMalformedJson() {
         String malformedJson = "\"{ \\\"username\\\": \\\"emilys\\\", \"";
 
         Response response = loginService.loginRaw(malformedJson);
