@@ -57,5 +57,4 @@ public class NegativeLoginTest {
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }
-  
 }
