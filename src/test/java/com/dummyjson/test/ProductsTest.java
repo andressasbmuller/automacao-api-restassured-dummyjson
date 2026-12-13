@@ -4,8 +4,7 @@ import com.dummyjson.objects.request.ProductsRequest;
 import com.dummyjson.objects.response.ProductsListResponse;
 import com.dummyjson.objects.response.ProductsResponse;
 import com.dummyjson.services.ProductsService;
-import io.qameta.allure.restassured.AllureRestAssured;
-import io.restassured.RestAssured;
+import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -13,13 +12,12 @@ import org.testng.annotations.Test;
 import static org.apache.http.HttpStatus.*;
 import static org.testng.Assert.*;
 
-public class ProductsTest {
+public class ProductsTest extends BaseTest {
 
     private ProductsService productService;
 
     @BeforeClass(alwaysRun = true)
     public void setup() {
-        RestAssured.filters(new AllureRestAssured());
         productService = new ProductsService();
     }
 

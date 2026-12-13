@@ -19,44 +19,47 @@ Para executar cenários de smoke, execute o seguinte comando no terminal:
 
 Para executar cenários de regressão, execute o seguinte comando no terminal:
 
-- mvn test -Dgroups="Regression"  
+- mvn test -Dgroups="regression"  
 
-automacao-api-restassured-dummyjson/  
-
-├── src  
-│   ├── main  
-│   │   └── java   
-│   └── test  
-│       └── java  
-│           └── com  
-│               └── dummyjson  
-│                   ├── objects  
-│                   │   ├── request  
-│                   │   │   ├── LoginRequest.java  
-│                   │   │   └── ProductsRequest.java  
-│                   │   └── response  
-│                   │       ├── ErrorsResponse.java  
-│                   │       ├── LoginResponse.java  
-│                   │       ├── ProductsListResponse.java  
-│                   │       ├── ProductsResponse.java  
-│                   │       ├── StatusResponse.java  
-│                   │       └── UsersListResponse.java  
-│                   ├── services  
-│                   │   ├── LoginService.java  
-│                   │   ├── ProductsService.java  
-│                   │   ├── StatusService.java  
-│                   │   └── UsersService.java  
-│                   └── test  
-│                       ├── LoginTest.java  
-│                       ├── NegativeLoginTest.java  
-│                       ├── NegativeProductTest.java  
-│                       ├── ProductsTest.java  
-│                       ├── StatusTest.java  
-│                       └── UsersTest.java  
-├── .gitignore  
-├── .gitlab-ci.yml  
-├── README.md  
-└── pom.xml  
+automacao-api-restassured-dummyjson/
+├── .github
+│   └── workflows
+│       └── ci.yml
+├── src
+│   └── test
+│       └── java
+│           └── com
+│               └── dummyjson
+│                   ├── objects
+│                   │   ├── request
+│                   │   │   ├── LoginRequest.java
+│                   │   │   └── ProductsRequest.java
+│                   │   └── response
+│                   │       ├── ErrorsResponse.java
+│                   │       ├── LoginResponse.java
+│                   │       ├── ProductsListResponse.java
+│                   │       ├── ProductsResponse.java
+│                   │       ├── StatusResponse.java
+│                   │       └── UsersListResponse.java
+│                   ├── services
+│                   │   ├── AuthService.java
+│                   │   ├── LoginService.java
+│                   │   ├── ProductsService.java
+│                   │   ├── StatusService.java
+│                   │   └── UsersService.java
+│                   ├── test
+│                   │   ├── LoginTest.java
+│                   │   ├── NegativeLoginTest.java
+│                   │   ├── NegativeProductTest.java
+│                   │   ├── ProductsTest.java
+│                   │   ├── StatusTest.java
+│                   │   └── UsersTest.java
+│                   ├── utils
+│                   │   └── RequestSpec.java
+│                   └── BaseTest.java
+├── .gitignore
+├── README.md
+└── pom.xml
 
 Estratégias de testes:
 Foram desenvolvidos métodos de teste para validar os endpoints de autenticação, produtos, status e usuários. Os testes incluem cenários positivos e negativos, garantindo a cobertura adequada das funcionalidades da API. Além disso, validações de resposta, como códigos de status HTTP, mensagens de erro e dados retornados, foram implementadas para assegurar a conformidade com os requisitos da API.
