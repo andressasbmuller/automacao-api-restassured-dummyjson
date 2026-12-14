@@ -28,35 +28,29 @@ public class ProductsService {
                 .get(PRODUCT_ENDPOINT + "/{id}");
     }
 
-    public Response listProducts(){
+
+
+    public Response addProduct(String rawPayload) {
+        return given()
+                .spec(RequestSpec.basicSpec())
+                .body(rawPayload)
+                .when()
+                .post(PRODUCT_ENDPOINT);
+    }
+
+    public Response listProducts() {
         return given()
                 .spec(RequestSpec.basicSpec())
                 .when()
                 .get(PRODUCT_ENDPOINT);
     }
 
-    public Response listProductsWithAuthorization() {
+    public Response listProducts(String token) {
         return given()
                 .spec(RequestSpec.basicSpec())
-                .header("Authorization", "Bearer " + AuthService.getToken())
+                .header("Authorization", "Bearer " + token)
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
-    }
-
-    public Response listProductsWithExpiredToken() {
-        return given()
-                .spec(RequestSpec.basicSpec())
-                .header("Authorization", "Bearer expired_token")
-                .when()
-                .get(AUTH_PRODUCT_ENDPOINT);
-    }
-
-    public Response addProductRaw(String rawPayload) {
-        return given()
-                .spec(RequestSpec.basicSpec())
-                .body(rawPayload)
-                .when()
-                .post(PRODUCT_ENDPOINT);
     }
 
     public Response listProductsWithoutToken() {
@@ -65,5 +59,6 @@ public class ProductsService {
                 .when()
                 .get(AUTH_PRODUCT_ENDPOINT);
     }
+
 
 }

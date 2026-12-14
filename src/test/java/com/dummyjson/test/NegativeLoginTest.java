@@ -40,7 +40,7 @@ public class NegativeLoginTest extends BaseTest{
     public void createLoginWithMalformedJson() {
         String malformedJson = "\"{ \\\"username\\\": \\\"emilys\\\", \"";
 
-        Response response = loginService.loginRaw(malformedJson);
+        Response response = loginService.login(malformedJson);
 
         response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
