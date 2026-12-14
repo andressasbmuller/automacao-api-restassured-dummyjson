@@ -3,6 +3,8 @@ package com.dummyjson;
 import com.dummyjson.services.*;
 import io.restassured.RestAssured;
 import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.filter.log.RequestLoggingFilter;
+import io.restassured.filter.log.ResponseLoggingFilter;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
@@ -16,8 +18,11 @@ public abstract class BaseTest {
 
      @BeforeSuite(alwaysRun = true)
      public void setUpSuite() {
-          RestAssured.filters(new AllureRestAssured());
-          RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
+          RestAssured.filters(
+                  new AllureRestAssured(),
+                  new RequestLoggingFilter(),
+                  new ResponseLoggingFilter()
+          );
           AuthService.getToken();
      }
 
