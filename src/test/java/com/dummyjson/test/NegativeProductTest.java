@@ -45,7 +45,7 @@ public class NegativeProductTest extends BaseTest {
 
     @Test(groups = {"regression"})
     public void createProductWithMalformedJson() {
-        String malformedJson = "{\"title\": , \"description\": \"Descrição válida\", \"price\": 50}";
+        String malformedJson = "{\"title\": , \"description\": \"description\", \"price\": 50}";
 
         Response response = productsService.addProductRaw(malformedJson);
 

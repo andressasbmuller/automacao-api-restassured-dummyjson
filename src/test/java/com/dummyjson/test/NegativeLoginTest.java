@@ -16,8 +16,8 @@ public class NegativeLoginTest extends BaseTest{
     @DataProvider(name = "invalidLoginData")
     public Object[][] invalidLoginData() {
         return new Object[][]{
-                {"emilys", "senha_incorreta", SC_BAD_REQUEST, "Invalid credentials"},
-                {"usuario_inexistente", "emilyspass", SC_BAD_REQUEST, "Invalid credentials"},
+                {"emilys", "wrong_password", SC_BAD_REQUEST, "Invalid credentials"},
+                {"nonexistent_user", "emilyspass", SC_BAD_REQUEST, "Invalid credentials"},
                 {" ", " ", SC_BAD_REQUEST, "Invalid credentials"},
                 {null, "emilyspass", SC_BAD_REQUEST, "Username and password required"},
                 {"emilys", null, SC_BAD_REQUEST, "Username and password required"}
