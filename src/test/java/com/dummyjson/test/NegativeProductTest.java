@@ -1,10 +1,8 @@
 package com.dummyjson.test;
 
 import com.dummyjson.objects.response.ErrorsResponse;
-import com.dummyjson.services.ProductsService;
 import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -13,13 +11,6 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeProductTest extends BaseTest {
-
-    private ProductsService productsService;
-
-    @BeforeClass(alwaysRun = true)
-    public void setup() {
-        productsService = new ProductsService();
-    }
 
     @DataProvider(name = "notFoundProductIds")
     public Object[][] provideProductIds() {
@@ -48,7 +39,7 @@ public class NegativeProductTest extends BaseTest {
 
         response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Invalid/Expired Token!", error.getMessage());
+        assertEquals(error.getMessage(), "Invalid/Expired Token!");
 
     }
 

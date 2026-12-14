@@ -2,10 +2,8 @@ package com.dummyjson.test;
 
 import com.dummyjson.objects.request.LoginRequest;
 import com.dummyjson.objects.response.ErrorsResponse;
-import com.dummyjson.services.LoginService;
 import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -14,13 +12,6 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeLoginTest extends BaseTest{
-
-    private LoginService loginService;
-
-    @BeforeClass(alwaysRun = true)
-    public void setUp() {
-        loginService = new LoginService();
-    }
 
     @DataProvider(name = "invalidLoginData")
     public Object[][] invalidLoginData() {
