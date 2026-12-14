@@ -4,7 +4,7 @@ import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 import static org.apache.http.HttpStatus.SC_OK;
-import static org.testng.AssertJUnit.assertEquals;
+import static org.testng.Assert.assertEquals;
 
 public class StatusTest extends BaseTest {
 
