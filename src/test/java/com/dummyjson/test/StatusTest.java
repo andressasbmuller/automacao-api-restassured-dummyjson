@@ -21,7 +21,7 @@ public class StatusTest extends BaseTest {
     public void status() {
         Response response = statusService.status();
 
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
         assertEquals(response.jsonPath().getString("status"), "ok");
 
 

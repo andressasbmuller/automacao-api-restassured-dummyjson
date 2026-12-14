@@ -26,7 +26,7 @@ public class ProductsTest extends BaseTest {
 
         Response response = productService.productById(1);
 
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
 
         ProductsResponse product = response.as(ProductsResponse.class);
         assertNotNull(product.getId(), "Product ID should not be null");
@@ -38,7 +38,7 @@ public class ProductsTest extends BaseTest {
 
         Response response = productService.listProductsWithAuthorization();
 
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
 
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertTrue(productsList.getProducts().stream().allMatch(product -> product.getTitle() != null && !product.getTitle().isEmpty()), "All products should have a title");
@@ -52,7 +52,7 @@ public class ProductsTest extends BaseTest {
 
         Response response = productService.addProduct(payload);
 
-        response.then().log().body().statusCode(SC_CREATED);
+        response.then().statusCode(SC_CREATED);
         ProductsResponse product = response.as(ProductsResponse.class);
         assertEquals(product.getTitle(), "Perfume Oil");
     }
@@ -61,7 +61,7 @@ public class ProductsTest extends BaseTest {
     public void listProducts(){
 
         Response response = productService.listProducts();
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
 
         ProductsListResponse productsList = response.as(ProductsListResponse.class);
         assertTrue(productsList.getProducts().stream().allMatch(product -> product.getTitle() != null && !product.getTitle().isEmpty()), "All products should have a title");

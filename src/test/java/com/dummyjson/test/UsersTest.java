@@ -26,7 +26,7 @@ public class UsersTest extends BaseTest {
     public void listUsers() {
         Response response = usersService.listUsers();
 
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
 
         UsersListResponse usersListResponse = response.as(UsersListResponse.class);
         assertEquals(usersListResponse.getUsers().size(), 30);

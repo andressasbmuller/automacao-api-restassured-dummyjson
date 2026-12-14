@@ -26,7 +26,7 @@ public class LoginTest extends BaseTest {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");
         Response response = loginService.login(payload);
-        response.then().log().body().statusCode(SC_OK);
+        response.then().statusCode(SC_OK);
 
         loginResponse = response.as(LoginResponse.class);
         assertEquals("emilys", loginResponse.getUsername());

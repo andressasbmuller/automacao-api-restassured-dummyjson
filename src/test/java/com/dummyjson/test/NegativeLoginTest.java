@@ -38,7 +38,7 @@ public class NegativeLoginTest extends BaseTest{
         LoginRequest payload = new LoginRequest(username, password);
 
         Response response = loginService.login(payload);
-        response.then().log().body().statusCode(expectedStatus);
+        response.then().statusCode(expectedStatus);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), expectedMessage);
@@ -51,7 +51,7 @@ public class NegativeLoginTest extends BaseTest{
 
         Response response = loginService.loginRaw(malformedJson);
 
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }

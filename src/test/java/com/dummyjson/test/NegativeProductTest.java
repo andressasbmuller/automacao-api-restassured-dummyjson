@@ -34,7 +34,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.productById(invalidId);
 
-        response.then().log().body().statusCode(expectedStatusCode);
+        response.then().statusCode(expectedStatusCode);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), expectedMessage);
@@ -46,7 +46,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.listProductsWithExpiredToken();
 
-        response.then().log().body().statusCode(SC_UNAUTHORIZED);
+        response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals("Invalid/Expired Token!", error.getMessage());
 
@@ -58,7 +58,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.addProductRaw(malformedJson);
 
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }
@@ -68,7 +68,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.listProductsWithoutToken();
 
-        response.then().log().body().statusCode(SC_UNAUTHORIZED);
+        response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), "Access Token is required");
 
