@@ -18,7 +18,7 @@ public class LoginService {
                 .post(LOGIN_ENDPOINT);
     }
 
-    public Response loginRaw(String rawPayload) {
+    public Response login(String rawPayload) {
         return given()
                 .spec(RequestSpec.basicSpec())
                 .body(rawPayload)

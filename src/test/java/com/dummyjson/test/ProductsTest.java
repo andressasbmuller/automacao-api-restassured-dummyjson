@@ -4,6 +4,7 @@ import com.dummyjson.objects.request.ProductsRequest;
 import com.dummyjson.objects.response.ProductsListResponse;
 import com.dummyjson.objects.response.ProductsResponse;
 import com.dummyjson.BaseTest;
+import com.dummyjson.services.AuthService;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
@@ -26,7 +27,7 @@ public class ProductsTest extends BaseTest {
     @Test(groups = {"smoke", "regression"})
     public void listProductsWithAuthorization() {
 
-        Response response = productsService.listProductsWithAuthorization();
+        Response response = productsService.listProducts(AuthService.getToken());
 
         response.then().statusCode(SC_OK);
 

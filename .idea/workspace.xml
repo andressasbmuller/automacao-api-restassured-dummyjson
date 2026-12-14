@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0419226a-4dce-42f2-88d5-8646b1b962a6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/LoginService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/ProductsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/ProductsService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeLoginTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeLoginTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeProductTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeProductTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/ProductsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/ProductsTest.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotChats">
+    <option name="panelChat">
+      <chat>
+        <option name="activeSessionId" value="5565d637-f171-4fee-933a-6fd106d9327f" />
+        <option name="sessions">
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="5565d637-f171-4fee-933a-6fd106d9327f" />
+            <option name="modeId" value="Agent" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+        </option>
+        <option name="type" value="PANEL" />
+      </chat>
+    </option>
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/andressa/Projetos/automacao-api-restassured-dummyjson" value="3NRMtKBhLEzYKD23l7W1tNKqZ9U" />
+    </persistenceIdMap>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "andressasbmuller"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/andressasbmuller/automacao-api-restassured-dummyjson.git",
+    "accountId": "730da800-2f85-4a3a-a71f-26a44f1431f7"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="3NRMtKBhLEzYKD23l7W1tNKqZ9U" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "TestNG.NegativeLoginTest.createLoginWithMalformedJson.executor": "Run",
+    "TestNG.ProductsTest.executor": "Run",
+    "git-widget-placeholder": "feature",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="RunManager" selected="TestNG.ProductsTest">
+    <configuration name="NegativeLoginTest.createLoginWithMalformedJson" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="automacao-api-restassured-dummyjson" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeLoginTest" />
+      <option name="METHOD_NAME" value="createLoginWithMalformedJson" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="NegativeProductTest.createProductWithMalformedJson" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="desafio-sicredi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
+      <option name="METHOD_NAME" value="createProductWithMalformedJson" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="NegativeProductTest.listProductsWithoutToken" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="desafio-sicredi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
+      <option name="METHOD_NAME" value="listProductsWithoutToken" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="NegativeProductTest.productNotFound" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="desafio-sicredi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
+      <option name="METHOD_NAME" value="productNotFound" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProductsTest" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="automacao-api-restassured-dummyjson" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.ProductsTest" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="TestNG.ProductsTest" />
+        <item itemvalue="TestNG.NegativeLoginTest.createLoginWithMalformedJson" />
+        <item itemvalue="TestNG.NegativeProductTest.productNotFound" />
+        <item itemvalue="TestNG.NegativeProductTest.listProductsWithoutToken" />
+        <item itemvalue="TestNG.NegativeProductTest.createProductWithMalformedJson" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0419226a-4dce-42f2-88d5-8646b1b962a6" name="Changes" comment="" />
+      <created>1797205639600</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797205639600</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

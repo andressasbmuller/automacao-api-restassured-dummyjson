@@ -35,7 +35,7 @@ public class NegativeProductTest extends BaseTest {
     @Test(groups = {"regression"})
     public void listProductsWithExpiredToken(){
 
-        Response response = productsService.listProductsWithExpiredToken();
+        Response response = productsService.listProducts("expired_token");
 
         response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
@@ -47,7 +47,7 @@ public class NegativeProductTest extends BaseTest {
     public void createProductWithMalformedJson() {
         String malformedJson = "{\"title\": , \"description\": \"description\", \"price\": 50}";
 
-        Response response = productsService.addProductRaw(malformedJson);
+        Response response = productsService.addProduct(malformedJson);
 
         response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
