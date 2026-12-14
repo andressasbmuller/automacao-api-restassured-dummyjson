@@ -12,14 +12,14 @@ import static org.testng.Assert.assertEquals;
 public class LoginTest extends BaseTest {
 
     @Test(groups = {"smoke", "regression"})
-    public void LoginWithValidCredentials() {
+    public void login() {
 
         LoginRequest payload = new LoginRequest("emilys", "emilyspass");
         Response response = loginService.login(payload);
         response.then().statusCode(SC_OK);
 
         LoginResponse loginResponse = response.as(LoginResponse.class);
-        assertEquals("emilys", loginResponse.getUsername());
+        assertEquals(loginResponse.getUsername(), "emilys");
 
     }
 
