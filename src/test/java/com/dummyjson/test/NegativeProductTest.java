@@ -1,10 +1,8 @@
 package com.dummyjson.test;
 
 import com.dummyjson.objects.response.ErrorsResponse;
-import com.dummyjson.services.ProductsService;
 import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -13,13 +11,6 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeProductTest extends BaseTest {
-
-    private ProductsService productsService;
-
-    @BeforeClass(alwaysRun = true)
-    public void setup() {
-        productsService = new ProductsService();
-    }
 
     @DataProvider(name = "notFoundProductIds")
     public Object[][] provideProductIds() {
@@ -34,7 +25,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.productById(invalidId);
 
-        response.then().log().body().statusCode(expectedStatusCode);
+        response.then().statusCode(expectedStatusCode);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), expectedMessage);
@@ -46,9 +37,9 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.listProductsWithExpiredToken();
 
-        response.then().log().body().statusCode(SC_UNAUTHORIZED);
+        response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
-        assertEquals("Invalid/Expired Token!", error.getMessage());
+        assertEquals(error.getMessage(), "Invalid/Expired Token!");
 
     }
 
@@ -58,7 +49,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.addProductRaw(malformedJson);
 
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }
@@ -68,7 +59,7 @@ public class NegativeProductTest extends BaseTest {
 
         Response response = productsService.listProductsWithoutToken();
 
-        response.then().log().body().statusCode(SC_UNAUTHORIZED);
+        response.then().statusCode(SC_UNAUTHORIZED);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), "Access Token is required");
 

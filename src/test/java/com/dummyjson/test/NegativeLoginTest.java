@@ -2,10 +2,8 @@ package com.dummyjson.test;
 
 import com.dummyjson.objects.request.LoginRequest;
 import com.dummyjson.objects.response.ErrorsResponse;
-import com.dummyjson.services.LoginService;
 import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -14,13 +12,6 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.AssertJUnit.assertTrue;
 
 public class NegativeLoginTest extends BaseTest{
-
-    private LoginService loginService;
-
-    @BeforeClass(alwaysRun = true)
-    public void setUp() {
-        loginService = new LoginService();
-    }
 
     @DataProvider(name = "invalidLoginData")
     public Object[][] invalidLoginData() {
@@ -38,7 +29,7 @@ public class NegativeLoginTest extends BaseTest{
         LoginRequest payload = new LoginRequest(username, password);
 
         Response response = loginService.login(payload);
-        response.then().log().body().statusCode(expectedStatus);
+        response.then().statusCode(expectedStatus);
 
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertEquals(error.getMessage(), expectedMessage);
@@ -51,7 +42,7 @@ public class NegativeLoginTest extends BaseTest{
 
         Response response = loginService.loginRaw(malformedJson);
 
-        response.then().log().body().statusCode(SC_BAD_REQUEST);
+        response.then().statusCode(SC_BAD_REQUEST);
         ErrorsResponse error = response.as(ErrorsResponse.class);
         assertTrue(error.getMessage().contains("is not valid JSON"));
     }
