@@ -37,7 +37,7 @@ public class NegativeLoginTest extends BaseTest{
     }
 
     @Test(groups = {"regression"})
-    public void createLoginWithMalformedJson() {
+    public void shouldNotLoginWithMalformedJson() {
         String malformedJson = "\"{ \\\"username\\\": \\\"emilys\\\", \"";
 
         Response response = loginService.login(malformedJson);
