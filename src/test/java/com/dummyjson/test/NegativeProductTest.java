@@ -44,7 +44,7 @@ public class NegativeProductTest extends BaseTest {
     }
 
     @Test(groups = {"regression"})
-    public void createProductWithMalformedJson() {
+    public void shouldNotCreateProductWithMalformedJson() {
         String malformedJson = "{\"title\": , \"description\": \"description\", \"price\": 50}";
 
         Response response = productsService.addProduct(malformedJson);
