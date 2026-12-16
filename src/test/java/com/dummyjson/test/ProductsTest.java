@@ -48,8 +48,6 @@ public class ProductsTest extends BaseTest {
 
         response.then().statusCode(SC_OK);
 
-        ProductsListResponse productsList = response.as(ProductsListResponse.class);
-        assertFalse(productsList.getProducts().isEmpty(), "Users list should not be empty");
         assertValidProductsList(response);
         }
 
@@ -84,8 +82,6 @@ public class ProductsTest extends BaseTest {
         Response response = productsService.listProducts();
         response.then().statusCode(SC_OK);
 
-        ProductsListResponse productsList = response.as(ProductsListResponse.class);
-        assertFalse(productsList.getProducts().isEmpty());
         assertValidProductsList(response);
     }
 
