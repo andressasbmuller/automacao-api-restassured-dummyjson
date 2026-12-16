@@ -1,13 +1,13 @@
 package com.dummyjson.test;
 
+import com.dummyjson.BaseTest;
 import com.dummyjson.objects.request.LoginRequest;
 import com.dummyjson.objects.response.ErrorsResponse;
-import com.dummyjson.BaseTest;
 import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import static org.apache.http.HttpStatus.*;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -20,7 +20,8 @@ public class NegativeLoginTest extends BaseTest{
                 {"nonexistent_user", "emilyspass", SC_BAD_REQUEST, "Invalid credentials"},
                 {" ", " ", SC_BAD_REQUEST, "Invalid credentials"},
                 {null, "emilyspass", SC_BAD_REQUEST, "Username and password required"},
-                {"emilys", null, SC_BAD_REQUEST, "Username and password required"}
+                {"emilys", null, SC_BAD_REQUEST, "Username and password required"},
+                {"", "", SC_BAD_REQUEST, "Username and password required"},
         };
     }
 

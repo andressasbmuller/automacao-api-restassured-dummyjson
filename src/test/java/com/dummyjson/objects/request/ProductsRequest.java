@@ -11,7 +11,7 @@ public class ProductsRequest {
 
     private String title;
     private String description;
-    private Integer price;
+    private Double price;
     private Double discountPercentage;
     private Double rating;
     private Integer stock;
@@ -19,7 +19,7 @@ public class ProductsRequest {
     private String category;
     private String thumbnail;
 
-    public ProductsRequest(String title, String description, Integer price, Double discountPercentage, Double rating, Integer stock, String brand, String category, String thumbnail) {
+    public ProductsRequest(String title, String description, Double price, Double discountPercentage, Double rating, Integer stock, String brand, String category, String thumbnail) {
         this.title = title;
         this.description = description;
         this.price = price;

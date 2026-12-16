@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class LoginResponse {
 
-    private int id;
+    private Integer id;
     private String username;
     private String email;
     private String firstName;
