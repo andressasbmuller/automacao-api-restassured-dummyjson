@@ -5,12 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0419226a-4dce-42f2-88d5-8646b1b962a6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/LoginService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/ProductsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/services/ProductsService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/objects/request/ProductsRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/objects/request/ProductsRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/objects/response/LoginResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/objects/response/LoginResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/LoginTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/LoginTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeLoginTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeLoginTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeProductTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/NegativeProductTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/ProductsTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/ProductsTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/StatusTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/StatusTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/UsersTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/dummyjson/test/UsersTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,16 +74,45 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "TestNG.LoginTest.executor": "Run",
     "TestNG.NegativeLoginTest.createLoginWithMalformedJson.executor": "Run",
+    "TestNG.NegativeLoginTest.executor": "Run",
+    "TestNG.NegativeProductTest.productNotFound (1).executor": "Run",
+    "TestNG.ProductsTest.addProduct.executor": "Run",
     "TestNG.ProductsTest.executor": "Run",
+    "TestNG.ProductsTest.listProducts.executor": "Run",
+    "TestNG.ProductsTest.listProductsWithAuthorization.executor": "Run",
+    "TestNG.ProductsTest.productById.executor": "Run",
     "git-widget-placeholder": "feature",
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0"
   }
 }]]></component>
-  <component name="RunManager" selected="TestNG.ProductsTest">
-    <configuration name="NegativeLoginTest.createLoginWithMalformedJson" type="TestNG" temporary="true" nameIsGenerated="true">
+  <component name="RecentsManager">
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.dummyjson.utils" />
+    </key>
+  </component>
+  <component name="RunManager" selected="TestNG.ProductsTest.addProduct">
+    <configuration name="LoginTest" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="automacao-api-restassured-dummyjson" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.LoginTest" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="NegativeLoginTest" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="automacao-api-restassured-dummyjson" />
       <extension name="coverage">
         <pattern>
@@ -89,69 +122,14 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.dummyjson.test" />
       <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeLoginTest" />
-      <option name="METHOD_NAME" value="createLoginWithMalformedJson" />
-      <option name="TEST_OBJECT" value="METHOD" />
+      <option name="TEST_OBJECT" value="CLASS" />
       <properties />
       <listeners />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="NegativeProductTest.createProductWithMalformedJson" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="desafio-sicredi" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.dummyjson.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
-      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
-      <option name="METHOD_NAME" value="createProductWithMalformedJson" />
-      <option name="TEST_OBJECT" value="METHOD" />
-      <properties />
-      <listeners />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="NegativeProductTest.listProductsWithoutToken" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="desafio-sicredi" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.dummyjson.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
-      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
-      <option name="METHOD_NAME" value="listProductsWithoutToken" />
-      <option name="TEST_OBJECT" value="METHOD" />
-      <properties />
-      <listeners />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="NegativeProductTest.productNotFound" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="desafio-sicredi" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.dummyjson.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
-      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.NegativeProductTest" />
-      <option name="METHOD_NAME" value="productNotFound" />
-      <option name="TEST_OBJECT" value="METHOD" />
-      <properties />
-      <listeners />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ProductsTest" type="TestNG" temporary="true" nameIsGenerated="true">
+    <configuration name="ProductsTest.addProduct" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="automacao-api-restassured-dummyjson" />
       <extension name="coverage">
         <pattern>
@@ -161,7 +139,44 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.dummyjson.test" />
       <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.ProductsTest" />
-      <option name="TEST_OBJECT" value="CLASS" />
+      <option name="METHOD_NAME" value="addProduct" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProductsTest.listProducts" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="automacao-api-restassured-dummyjson" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.ProductsTest" />
+      <option name="METHOD_NAME" value="listProducts" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProductsTest.listProductsWithAuthorization" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="automacao-api-restassured-dummyjson" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.dummyjson.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.dummyjson.test" />
+      <option name="MAIN_CLASS_NAME" value="com.dummyjson.test.ProductsTest" />
+      <option name="METHOD_NAME" value="listProductsWithAuthorization" />
+      <option name="TEST_OBJECT" value="METHOD" />
       <properties />
       <listeners />
       <method v="2">
@@ -170,11 +185,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="TestNG.ProductsTest" />
-        <item itemvalue="TestNG.NegativeLoginTest.createLoginWithMalformedJson" />
-        <item itemvalue="TestNG.NegativeProductTest.productNotFound" />
-        <item itemvalue="TestNG.NegativeProductTest.listProductsWithoutToken" />
-        <item itemvalue="TestNG.NegativeProductTest.createProductWithMalformedJson" />
+        <item itemvalue="TestNG.ProductsTest.addProduct" />
+        <item itemvalue="TestNG.LoginTest" />
+        <item itemvalue="TestNG.ProductsTest.listProducts" />
+        <item itemvalue="TestNG.ProductsTest.listProductsWithAuthorization" />
+        <item itemvalue="TestNG.NegativeLoginTest" />
       </list>
     </recent_temporary>
   </component>
