@@ -33,7 +33,6 @@ public class ProductsTest extends BaseTest {
 
         response.then().statusCode(SC_OK);
 
-
         ProductsResponse product = response.as(ProductsResponse.class);
         assertTrue(product.getId() != null && product.getId().equals(id) &&
                         product.getPrice() != null && product.getPrice() > 0 &&
@@ -49,7 +48,7 @@ public class ProductsTest extends BaseTest {
         response.then().statusCode(SC_OK);
 
         assertValidProductsList(response);
-        }
+    }
 
     @Test(groups = {"smoke", "regression"})
     public void addProduct() {

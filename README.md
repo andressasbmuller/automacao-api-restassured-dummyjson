@@ -69,6 +69,23 @@ automacao-api-restassured-dummyjson/
 Estratégias de testes:
 Foram desenvolvidos métodos de teste para validar os endpoints de autenticação, produtos, status e usuários. Os testes incluem cenários positivos e negativos, garantindo a cobertura adequada das funcionalidades da API. Além disso, validações de resposta, como códigos de status HTTP, mensagens de erro e dados retornados, foram implementadas para assegurar a conformidade com os requisitos da API.
 
+Uso de @DataProvider (Fluxos Positivos)
+
+Autenticação (LoginTest — @DataProvider):
+
+- Consumo dinâmico de credenciais via ConfigReader (auth.username e auth.password), eliminando dados hardcoded no código-fonte.
+- Estrutura pronta para escalabilidade: permite adicionar novos usuários futuramente sem refatorar a assinatura ou o corpo do método @Test.
+- Validação de status 200 OK, geração de accessToken não nulo/não vazio e integridade dos detalhes do usuário autenticado.
+
+Produtos (ProductsTest.productById — @DataProvider):
+- Execução parametrizada com múltiplos IDs válidos (ex.: 11, 30), eliminando valores fixos (hardcoded) sem duplicar métodos de teste.
+- Validação dinâmica do contrato: compara se o id retornado pela API corresponde exatamente ao parâmetro solicitado (assertEquals(product.getId(), Integer.valueOf(id))).
+- Verificação de integridade dos campos obrigatórios (price maior que zero e title não vazio), mantendo a separação clara entre caminho feliz (smoke / regression) e cenários de erro (NegativeProductTest).
+
+Produtos (ProductTest.addProduct)
+- Criação de produtos com dados dinâmicos via ProductFactory, evitando valores fixos (hardcoded) e permitindo fácil manutenção.
+- Validação de status 201 Created, integridade dos campos obrigatórios (price maior que zero e title não vazio) e consistência do id retornado pela API.
+- Verificação de integridade dos campos obrigatórios (price maior que zero e title não vazio), mantendo a separação clara entre caminho feliz (smoke / regression) e cenários de erro (NegativeProductTest).
 
 Cenários Negativos e Edge Cases
 - Autenticação (NegativeLoginTest — @DataProvider):
