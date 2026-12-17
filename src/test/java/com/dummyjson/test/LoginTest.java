@@ -3,6 +3,7 @@ package com.dummyjson.test;
 import com.dummyjson.BaseTest;
 import com.dummyjson.objects.request.LoginRequest;
 import com.dummyjson.objects.response.LoginResponse;
+import com.dummyjson.utils.ConfigReader;
 import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -16,7 +17,7 @@ public class LoginTest extends BaseTest {
     @DataProvider(name = "login")
     public Object[][] login() {
         return new Object[][]{
-                {"emilys", "emilyspass"},
+                {ConfigReader.get("auth.username"), ConfigReader.get("auth.password")}
         };
     }
     @Test(dataProvider = "login", groups = {"smoke", "regression"})

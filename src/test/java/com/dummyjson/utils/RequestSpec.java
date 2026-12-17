@@ -10,7 +10,7 @@ public class RequestSpec {
 
     public static RequestSpecification basicSpec() {
         return new RequestSpecBuilder()
-                .setBaseUri("https://dummyjson.com")
+                .setBaseUri(ConfigReader.get("baseUrl"))
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .build();

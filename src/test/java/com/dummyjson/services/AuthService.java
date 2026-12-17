@@ -1,6 +1,7 @@
 package com.dummyjson.services;
 
 import com.dummyjson.objects.request.LoginRequest;
+import com.dummyjson.utils.ConfigReader;
 import com.dummyjson.utils.RequestSpec;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -14,7 +15,10 @@ public class AuthService {
         public static synchronized String getToken() {
             if (token == null) {
 
-                LoginRequest payload = new LoginRequest("emilys", "emilyspass");
+                LoginRequest payload = new LoginRequest(
+                        ConfigReader.get("auth.username"),
+                        ConfigReader.get("auth.password")
+                );
 
                 Response response = given()
                         .spec(RequestSpec.basicSpec())
