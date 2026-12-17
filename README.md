@@ -26,6 +26,9 @@ automacao-api-restassured-dummyjson/
 │   └── workflows  
 │       └── ci.yml  
 ├── src  
+│   ├── main  
+│   │   └── resources  
+│   │       └── config.properties  
 │   └── test  
 │       └── java  
 │           └── com  
@@ -49,12 +52,14 @@ automacao-api-restassured-dummyjson/
 │                   │   └── UsersService.java  
 │                   ├── test  
 │                   │   ├── LoginTest.java  
-│                   │   ├── NegativeLoginTest.java  
+│                   │   ├── NegativeLoginTest.java   
 │                   │   ├── NegativeProductTest.java  
 │                   │   ├── ProductsTest.java  
 │                   │   ├── StatusTest.java  
-│                   │   └── UsersTest.java 
+│                   │   └── UsersTest.java  
 │                   ├── utils  
+│                   │   ├── ConfigReader.java  
+│                   │   ├── ProductFactory.java  
 │                   │   └── RequestSpec.java  
 │                   └── BaseTest.java  
 ├── .gitignore  

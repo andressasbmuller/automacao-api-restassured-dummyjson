@@ -48,6 +48,10 @@ jobs:
           cache: "maven"
 
       - name: Executar testes Smoke
+        env:
+          BASE_URI: ${{ secrets.BASE_URI }}
+          AUTH_USERNAME: ${{ secrets.AUTH_USERNAME }}
+          AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
         run: mvn -B test -Dgroups="smoke"
 
       - name: Publicar resultados do Allure (Smoke)
@@ -77,6 +81,10 @@ jobs:
           cache: "maven"
 
       - name: Executar testes de Regressão
+        env:
+          BASE_URI: ${{ secrets.BASE_URI }}
+          AUTH_USERNAME: ${{ secrets.AUTH_USERNAME }}
+          AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
         run: mvn -B test -Dgroups="regression"
 
       - name: Publicar resultados do Allure (Regression)
